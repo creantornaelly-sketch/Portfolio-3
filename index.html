@@ -4,7 +4,20 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Portfolio</title>
+    <meta name="description" content="Portfolio de Naelly Creantor, étudiante en BUT MMI — design, audiovisuel, marketing et communication.">
+    <title>Portfolio — Naelly Creantor</title>
+    <!-- Applique thème et langue avant le rendu pour éviter tout clignotement -->
+    <script>
+      (function () {
+        try {
+          var th = localStorage.getItem("portfolio-theme");
+          if (!th) { th = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+          document.documentElement.setAttribute("data-theme", th);
+          var lg = localStorage.getItem("portfolio-lang");
+          if (lg) { document.documentElement.setAttribute("lang", lg); }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&family=Barriecito&display=swap" rel="stylesheet">
 </head>
   <body>
+    <a href="#main-content" class="skip-link" data-i18n="skip">Aller au contenu principal</a>
     <header class="main-header">
         <nav class="navbar header-nav navbar-expand-lg">
 			
@@ -27,15 +41,26 @@
 			<div class="collapse navbar-collapse justify-content-end" id="navbar-collapse-toggle">
 
             <ul class="navbar-nav mx-auto">
-				<li><a href="" class="nav-link">Accueil</a></li>
-				<li><a href="#mesprojets" class="nav-link">Projet</a></li>
-				<li><a href="#apropos" class="nav-link">À propos</a></li>
-				<li><a href="#contact" class="nav-link">Contact</a></li>
+				<li><a href="" class="nav-link" data-i18n="nav.home">Accueil</a></li>
+				<li><a href="#mesprojets" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+				<li><a href="#apropos" class="nav-link" data-i18n="nav.about">À propos</a></li>
+				<li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
 			</ul>
 			</div>
             
+            <!-- Boutons thème + langue -->
+            <div class="nav-controls">
+                <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Switch to English / Passer en anglais">
+                    <span class="ctrl-icon" aria-hidden="true">🌐</span>
+                    <span class="ctrl-label" id="lang-label">EN</span>
+                </button>
+                <button id="theme-toggle" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Activer le mode sombre">
+                    <span class="ctrl-icon" id="theme-icon" aria-hidden="true">🌙</span>
+                </button>
+            </div>
+
             <!--Button mobile-->
-            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-collapse-toggle">
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-collapse-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -47,7 +72,7 @@
 	         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </header>
 
-    <main>
+    <main id="main-content">
 		<!--Page d'acceuil-->
         <section id="acceuil" style="min-height: 100vh;">
     
@@ -71,11 +96,12 @@
          <!--À propos-->
         <section id="about">
 			
-			<div class="apropos" id="apropos">À propos</div>
+			<div class="apropos" id="apropos" data-i18n="about.title">À propos</div>
 			<div class="about-container">
-				<img src="images/ME.png" alt="Ma photo" id="portrait">
+				<img src="images/ME.png" alt="Portrait de Naelly Creantor" data-i18n-alt="about.alt" id="portrait" class="portrait-light">
+				<img src="images/ME-nb.jpg" alt="Portrait de Naelly Creantor" data-i18n-alt="about.alt" class="portrait-dark">
             
-			<p id="textapropos">CREANTOR Naelly, étudiante en 3ème année de BUT MMI. 
+			<p id="textapropos" data-i18n="about.text">CREANTOR Naelly, étudiante en 3ème année de BUT MMI. 
                 Design, stratégie digitale, création de contenu : je transforme les idées en visuels qui marquent. 
                 Curieuse et rigoureuse, j'apporte une vraie vision créative aux projets sur lesquels j'interviens.</p>
 			</div>
@@ -89,296 +115,105 @@
             font-style: normal;
         }
 
-        /* Section Compétences - Style Scrapbook */
+        /* Section Compétences — version épurée */
         #competences {
-            background-image: url("images/rose.png");
             padding: 80px 20px;
             position: relative;
-            background-color: #f5f7fa;
+            background-color: transparent;
         }
-
         .competences-title {
             text-align: center;
             font-family: "Barriecito", system-ui;
-            padding: 40px 20px;
-            color: #2B5E99 !important;
-            font-size: 60px;
-            margin-bottom: 50px;
-            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
-            position: relative;
+            padding: 30px 20px;
+            color: var(--pf-accent);
+            font-size: 56px;
+            margin-bottom: 40px;
         }
-
-        /* Éléments décoratifs style scrapbook */
-        .competences-title::before {
-            content: "✂";
-            position: absolute;
-            left: 20%;
-            top: -10px;
-            font-size: 30px;
-            color: #D36135;
-            transform: rotate(-15deg);
-        }
-
-        .competences-title::after {
-            content: "✏";
-            position: absolute;
-            right: 25%;
-            bottom: 10px;
-            font-size: 25px;
-            color: #9CAF88;
-            transform: rotate(20deg);
-        }
-
         .competences-container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 40px;
+            gap: 30px;
             justify-content: center;
         }
-
-        /* Style polaroid pour chaque compétence */
         .competence-polaroid {
-            width: 350px;
-            background-color: #ffffff;
-            box-shadow: 
-                0 4px 8px rgba(0, 0, 0, 0.2), 
-                0 6px 20px rgba(0, 0, 0, 0.19),
-                inset 0 1px 0 rgba(255,255,255,0.8);
-            padding: 20px 20px 30px 20px;
-            margin-bottom: 40px;
+            width: 330px;
+            background: var(--pf-card-bg);
+            color: var(--pf-card-text);
+            box-shadow: 0 6px 18px var(--pf-shadow);
+            padding: 26px 26px 30px;
             text-align: left;
-            transform: rotate(-2deg);
-            transition: all 0.3s ease;
-            position: relative;
-            border: 1px solid #e0e6ed;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border-radius: 16px;
+            border: 1px solid var(--pf-border);
         }
-
-        .competence-polaroid:nth-child(2) {
-            transform: rotate(1deg);
-        }
-
-        .competence-polaroid:nth-child(3) {
-            transform: rotate(-1.5deg);
-        }
-
         .competence-polaroid:hover {
-            transform: rotate(0deg) scale(1.05);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-            z-index: 10;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 26px var(--pf-shadow);
         }
-
-        /* Punaise décorative */
-        .competence-polaroid::before {
-            content: "";
-            position: absolute;
-            top: -8px;
-            right: 20px;
-            width: 16px;
-            height: 16px;
-            background: radial-gradient(circle, #FF8D00 30%, #D36135 70%);
-            border-radius: 50%;
-            box-shadow: 
-                inset 0 1px 2px rgba(0,0,0,0.3),
-                0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        /* Titre de catégorie style découpage magazine */
         .category-title {
             font-family: "Barriecito", system-ui;
-            font-size: 28px;
-            color: #2B5E99;
+            font-size: 26px;
             text-align: center;
-            margin-bottom: 25px;
-            position: relative;
-            background: linear-gradient(45deg, #ffb254, #6cb1fa, #B2A4D4);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: none;
+            margin-bottom: 22px;
+            color: var(--pf-heading-blue);
         }
-
-        /* Style des compétences individuelles */
-        .competence-item {
-            margin-bottom: 20px;
-            position: relative;
-        }
-
+        .competence-item { margin-bottom: 18px; }
         .competence-name {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
         }
-
         .competence-label {
             font-family: "Amiko", sans-serif;
             font-weight: 600;
-            color: #031A38;
+            color: var(--pf-card-text);
             font-size: 15px;
         }
-
         .competence-percentage {
             font-family: "Amiko", sans-serif;
             font-weight: 700;
-            color: #2B5E99;
+            color: var(--pf-heading-blue);
             font-size: 13px;
-            background: #f0f4f8;
-            padding: 2px 6px;
+            background: rgba(43, 94, 153, 0.12);
+            padding: 2px 8px;
             border-radius: 10px;
         }
-
-        /* Barre de progression style washi tape */
         .competence-bar {
             width: 100%;
-            height: 12px;
-            background: 
-                repeating-linear-gradient(
-                    45deg,
-                    #e8eff5,
-                    #e8eff5 5px,
-                    #d4e2f1 5px,
-                    #d4e2f1 10px
-                );
+            height: 10px;
+            background: var(--pf-track);
             border-radius: 6px;
             overflow: hidden;
-            position: relative;
-            border: 1px solid #c5d4e8;
         }
-
         .competence-progress {
             height: 100%;
             border-radius: 6px;
             width: 0%;
-            transition: width 2.5s ease-in-out;
-            position: relative;
-            overflow: hidden;
+            transition: width 1.6s ease-in-out;
         }
+        .design .competence-progress { background: #B2A4D4; }
+        .communication .competence-progress { background: #9CAF88; }
+        .technique .competence-progress { background: #ffb254; }
 
-        /* Couleurs de progression par catégorie */
-        .design .competence-progress {
-            background: 
-                repeating-linear-gradient(
-                    45deg,
-                    #B2A4D4,
-                    #B2A4D4 8px,
-                    #9c8bc7 8px,
-                    #9c8bc7 16px
-                );
-        }
-
-        .communication .competence-progress {
-            background: 
-                repeating-linear-gradient(
-                    45deg,
-                    #9CAF88,
-                    #9CAF88 8px,
-                    #869b73 8px,
-                    #869b73 16px
-                );
-        }
-
-        .technique .competence-progress {
-            background: 
-                repeating-linear-gradient(
-                    45deg,
-                    #ffb254,
-                    #ffb254 8px,
-                    #e89d3f 8px,
-                    #e89d3f 16px
-                );
-        }
-
-        /* Éléments décoratifs style scrapbook */
-        .scrap-star {
-            position: absolute;
-            font-size: 20px;
-            color: #D36135;
-            opacity: 0.7;
-        }
-
-        .scrap-heart {
-            position: absolute;
-            font-size: 16px;
-            color: #B2A4D4;
-            opacity: 0.8;
-        }
-
-        .scrap-dot {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #4A90A4;
-            opacity: 0.6;
-        }
-
-        /* Animations */
-        .competence-polaroid {
-            opacity: 0;
-            transform: translateY(50px) rotate(-2deg);
-            animation: fadeInRotate 0.8s ease forwards;
-        }
-
-        .competence-polaroid:nth-child(2) {
-            animation-delay: 0.3s;
-        }
-
-        .competence-polaroid:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-
-        @keyframes fadeInRotate {
-            to {
-                opacity: 1;
-                transform: translateY(0) rotate(-2deg);
-            }
-        }
-
-        .competence-polaroid:nth-child(2) {
-            animation-name: fadeInRotateRight;
-        }
-
-        @keyframes fadeInRotateRight {
-            to {
-                opacity: 1;
-                transform: translateY(0) rotate(1deg);
-            }
-        }
-
-        /* Responsive */
         @media (max-width: 991px) {
-            .competences-container {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .competence-polaroid {
-                width: 300px;
-            }
-            
-            .competences-title {
-                font-size: 45px;
-            }
+            .competences-container { flex-direction: column; align-items: center; }
+            .competence-polaroid { width: 300px; }
+            .competences-title { font-size: 44px; }
         }
     </style>
 </head>
 <body>
     <section id="competences">
-        <div class="competences-title">Mes Compétences</div>
+        <div class="competences-title" data-i18n="skills.title">Mes Compétences</div>
         
-        <!-- Éléments décoratifs éparpillés -->
-        <div class="scrap-star" style="top: 15%; left: 10%; transform: rotate(-15deg);">⭐</div>
-        <div class="scrap-heart" style="top: 25%; right: 15%; transform: rotate(25deg);">💜</div>
-        <div class="scrap-dot" style="top: 40%; left: 8%;"></div>
-        <div class="scrap-star" style="bottom: 20%; right: 12%; transform: rotate(30deg);">✨</div>
-        <div class="scrap-dot" style="bottom: 15%; left: 15%;"></div>
-        
+
         <div class="competences-container">
             <!-- Design Graphique -->
             <div class="competence-polaroid design">
-                <h3 class="category-title">🎨 Design Graphique</h3>
+                <h3 class="category-title" data-i18n="skills.design">🎨 Design Graphique</h3>
                 
                 <div class="competence-item">
                     <div class="competence-name">
@@ -412,7 +247,7 @@
                 
                 <div class="competence-item">
                     <div class="competence-name">
-                        <span class="competence-label">Identité Visuelle</span>
+                        <span class="competence-label" data-i18n="skills.identite">Identité Visuelle</span>
                         <span class="competence-percentage">88%</span>
                     </div>
                     <div class="competence-bar">
@@ -423,11 +258,11 @@
 
             <!-- Communication & Marketing -->
             <div class="competence-polaroid communication">
-                <h3 class="category-title">📢 Communication</h3>
+                <h3 class="category-title" data-i18n="skills.communication">📢 Communication</h3>
                 
                 <div class="competence-item">
                     <div class="competence-name">
-                        <span class="competence-label">Réseaux Sociaux</span>
+                        <span class="competence-label" data-i18n="skills.reseaux">Réseaux Sociaux</span>
                         <span class="competence-percentage">92%</span>
                     </div>
                     <div class="competence-bar">
@@ -437,7 +272,7 @@
                 
                 <div class="competence-item">
                     <div class="competence-name">
-                        <span class="competence-label">Création de Contenu</span>
+                        <span class="competence-label" data-i18n="skills.contenu">Création de Contenu</span>
                         <span class="competence-percentage">87%</span>
                     </div>
                     <div class="competence-bar">
@@ -447,7 +282,7 @@
                 
                 <div class="competence-item">
                     <div class="competence-name">
-                        <span class="competence-label">Stratégie Digitale</span>
+                        <span class="competence-label" data-i18n="skills.strategie">Stratégie Digitale</span>
                         <span class="competence-percentage">83%</span>
                     </div>
                     <div class="competence-bar">
@@ -457,7 +292,7 @@
                 
                 <div class="competence-item">
                     <div class="competence-name">
-                        <span class="competence-label">Montage Vidéo</span>
+                        <span class="competence-label" data-i18n="skills.montage">Montage Vidéo</span>
                         <span class="competence-percentage">85%</span>
                     </div>
                     <div class="competence-bar">
@@ -468,7 +303,7 @@
 
             <!-- Technique & Développement -->
             <div class="competence-polaroid technique">
-                <h3 class="category-title">💻 Technique & Web</h3>
+                <h3 class="category-title" data-i18n="skills.tech">💻 Technique & Web</h3>
                 
                 <div class="competence-item">
                     <div class="competence-name">
@@ -502,7 +337,7 @@
                 
                 <div class="competence-item">
                     <div class="competence-name">
-                        <span class="competence-label">Gestion de Projet</span>
+                        <span class="competence-label" data-i18n="skills.gestion">Gestion de Projet</span>
                         <span class="competence-percentage">88%</span>
                     </div>
                     <div class="competence-bar">
@@ -543,551 +378,297 @@
     </script>
          
          <section id="projects">
-    <div class="decoration-elements">
-        <div class="deco-element"></div>
-        <div class="deco-element"></div>
-        <div class="deco-element"></div>
-    </div>
-    
-    <div class="titre" id="mesprojets">Mes projets</div>
-    <div id="text-mesprojets">Découvrez mes réalisations classées par catégorie.<br>
-        Cliquez sur un onglet pour voir les projets correspondants.
-    </div>
-    
-    <!-- Onglets UE -->
-    <div class="ue-tabs">
-        <button class="ue-tab active" data-ue="concevoir">Design Graphique et Montage Photo</button>
-        <button class="ue-tab" data-ue="exprimer">Audiovisuel</button>
-        <button class="ue-tab" data-ue="comprendre">Marketing</button>
-        <button class="ue-tab" data-ue="developper">Programmation</button>
-        <button class="ue-tab" data-ue="entreprendre">Entreprendre</button>
+<h2 class="titre" id="mesprojets" data-i18n="projects.title">Mes projets</h2>
+    <p id="text-mesprojets" data-i18n="projects.intro">Découvrez mes réalisations classées par catégorie. Choisissez un onglet pour voir les projets correspondants.</p>
+
+    <!-- Onglets principaux : Universitaire / Professionnel / Personnel -->
+    <div class="main-tabs" role="tablist" aria-label="Catégories de projets" data-i18n-aria-label="projects.tablistAria">
+        <button class="main-tab active" id="tab-uni" type="button" role="tab" aria-selected="true" aria-controls="panel-uni" data-tab="universitaire" data-i18n="tab.uni">Universitaire</button>
+        <button class="main-tab" id="tab-pro" type="button" role="tab" aria-selected="false" aria-controls="panel-pro" tabindex="-1" data-tab="professionnel" data-i18n="tab.pro">Professionnel</button>
+        <button class="main-tab" id="tab-perso" type="button" role="tab" aria-selected="false" aria-controls="panel-perso" tabindex="-1" data-tab="personnel" data-i18n="tab.perso">Personnel</button>
     </div>
 
     <div class="projects-container">
-        
-        <!-- UE Concevoir -->
-       <div class="ue-content active" data-ue="concevoir">
 
-  <section class="ue-part">
-    <h3 class="ue-category-title">Projets scolaires</h3>
-    <div class="projects-grid">
-      <!-- polaroids -->
-       <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Affiche Wonder Breast"
-     data-img="images/wonderbreastaffiche.png"
-     data-link="wonderbreast.html"
-     data-desc="Affiche de sensibilisation réalisée en deuxième année dans le cadre d’un devoir pour Octobre Rose, 
-     consacré à la lutte contre le cancer du sein. Pour ce projet, j’ai imaginé une héroïne appelée Wonder Breast, symbole de force. 
-     Le personnage a été généré à l’aide d’une IA générative, puis intégré et retravaillé dans la composition finale sur Photoshop.">
-    
-    <img src="images/wonderbreastaffiche.png" alt="Affiche Wonder Breast">
-    <p class="commentaire">Affiche Wonder Breast</p>
-</div>
-      
-        <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Faithful papeterie"
-     data-img="images/prayerjournalmockup copie.png"
-    data-link="faithful-papeterie.html"
-     data-desc="Projet de création de marque fictive réalisé en deuxième année. 
-     Le devoir consistait à créer une marque dans le domaine de notre choix, en définissant la cible, le ton de et l’identité visuelle.
-     J’ai choisi de concevoir une marque de papeterie destinée aux chrétiens, puis d’en développer l’univers graphique et la charte visuelle.
-     Projet réalisé avec Illustrator, Photoshop et Canva.">
-    
-    <img src="images/faithfilpola.png" alt="Faithful papeterie">
-    <p class="commentaire">Faithful papeterie</p>
-</div>
-        <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Bannière Tropicana"
-     data-img="images/tropicanaNC.png"
-     data-link="Tropicana.html"
-     data-desc="Bannière publicitaire réalisée en deuxième année dans le cadre d’un devoir. 
-     L’objectif était de promouvoir un jus Tropicana disponible chez Super U à travers un visuel attractif. 
-     La création et la mise en page ont été réalisées sur Photoshop.">
-    
-    <img src="images/tropicanaNC.png" alt="Bannière Tropicana">
-    <p class="commentaire">Bannière Tropicana</p>
-</div>
-                
-  </section>
-
-  <section class="ue-part">
-    <h3 class="ue-category-title">Projets Entreprise</h3>
-    <div class="projects-grid">
-      <!-- polaroids --> <!-- changer le lien du drive-->
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Identité visuelle A K'abo"
-     data-img="images/id visuelle A K'abo-2.png"
-     data-link="akabo-2.html" 
-     data-desc="Projet réalisé en deuxième année dans le cadre de mon alternance. 
-     La dirigeante souhaitait lancer une nouvelle activité de prestations de massage. 
-     J’ai conçu l’identité visuelle complète (logo et charte graphique) en prenant en compte ses attentes, 
-     les valeurs et l’image qu’elle souhaitait transmettre. 
-     Réalisé avec Illustrator, Photoshop et Canva.">
-    
-    <img src="images/A'Kabo.png" alt="Identité visuelle A K'abo">
-    <p class="commentaire">Identité visuelle A K'abo</p>
-</div>
-     
-      <!-- polaroids --> <!-- changer le lien du drive-->
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Identité visuelle Dwetaly Consulting"
-     data-img="images/idvisueldwetaly consulting.png"
-     data-link="dwetaly.html" 
-     data-desc="Création de l’identité visuelle de Dwetaly Consulting, 
-     une entreprise de RH et d’externalisation de paie dans laquelle je travaille en alternance. 
-     J’ai conçu le logo et la charte graphique en respectant les attentes de la dirigeante. 
-     Projet réalisé avec Illustrator, Photoshop et Canva.">
-    
-    <img src="images/dwetalyconsultingfondB.png" alt="Logo Dwetaly Consulting">
-    <p class="commentaire">Identité visuelle Dwetaly Consulting</p>
-</div>
-
-<!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Propositions de logos Alyans +"
-     data-img="images/logoOR1.png"
-     data-link="alyans.html" 
-     data-desc="Dans le cadre de la création d’un réseau d’entreprises, 
-     j’ai participé aux réunions de conception afin de comprendre les objectifs et les valeurs du projet.
-      J’ai proposé le nom du réseau, puis conçu trois propositions de logo suite à sa validation. 
-      Les créations ont été réalisées avec Affinity.">
-    
-    <img src="images/logoOR1.png" alt="Logo Alyans +">
-    <p class="commentaire">Propositions de logos Alyans +</p>
-</div>
-                
-  </section>
-
-  <section class="ue-part">
-    <h3 class="ue-category-title">Projets Personnels</h3>
-    <div class="projects-grid">
-     
-     <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Logo Cleancold plus"
-     data-img="images/id cleancoldplus.png"
-     data-link="cleancold.html" 
-     data-desc="Création d’un logo pour CleanCold, une entreprise proposant des prestations de pose et nettoyage de climatisation. 
-     Ce projet a été réalisé pour un client dans le cadre de mes activités en dehors de l’école et de l’alternance. 
-     Après un échange sur ses attentes et l’image souhaitée, j’ai conçu un logo décliné en version couleur et noir et blanc. 
-     Projet réalisé avec Affinity.">
-    
-    <img src="images/logocleancoldplus.png" alt="Logo Cleancold plus">
-    <p class="commentaire">Logo Cleancold plus</p>
-</div>
-
- <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Logo Miss Rayon de styl'"
-     data-img="images/MissRayonSloganfondR.png"
-     data-link="missrayondestyl.html" 
-     data-desc="Création d’un logo pour une styliste martiniquaise. 
-     Après un échange afin de comprendre ses attentes et l’univers de sa marque, 
-     j’ai réalisé un logo décliné en couleur et en noir et blanc, 
-     ainsi que plusieurs éléments graphiques et une bannière. 
-     Projet réalisé avec Illustrator, Photoshop et Canva.">
-    
-    <img src="images/MissRayonSloganfondR.png" alt="Logo Miss Rayon de styl'">
-    <p class="commentaire">Logo Miss Rayon de styl'</p>
-</div>
-
-<!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Flyer évènement association"
-     data-img="images/Afficherencontrejeune3.jpg"
-     data-link="flyerassociation.html" 
-     data-desc="Affiche réalisée au sein de mon association de jeunes chrétiens, dont je fais partie de l’équipe communication. 
-     Elle a été conçue pour promouvoir une journée de rencontre entre jeunes. 
-     La création graphique a été réalisée sur Photoshop.">
-    
-    <img src="images/Afficherencontrejeune3.jpg" alt="Flyer évènement association">
-    <p class="commentaire">Flyer évènement association</p>
-</div>
-        
- <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Flyer évènement association"
-     data-img="images/MONT-3.png"
-     data-link="flyerassociation.html" 
-     data-desc="Affiche réalisée dans le cadre de mon engagement dans l’association de jeunes chrétiens, au sein de l’équipe communication. 
-     Ce visuel a été créé pour annoncer une journée de rencontre entre jeunes. 
-     Projet réalisé avec Photoshop et Canva.">
-    
-    <img src="images/MONT-3.png" alt="Flyer évènement association">
-    <p class="commentaire">Flyer évènement association</p>
-</div>
-                
-  </section>
-
-</div>
-
-        <!-- UE Exprimer -->
-        <div class="ue-content" data-ue="exprimer">
-            
-            <section class="ue-part">
-    <h3 class="ue-category-title">Projets scolaires</h3>
-    <div class="projects-grid">
-      
-        <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Documentaire JADEN"
-     data-img="images/jadencitation.jpeg"
-     data-link="https://youtu.be/Seq6lGuY4kY" 
-     data-desc="Documentaire réalisé au début de ma 3ᵉ année en BUT MMI. 
-     JADEN aborde le thème des jardins créoles et questionne une société qui nous pousse à consommer en supermarché, 
-     au détriment de la transmission de certaines pratiques et savoirs culturels. 
-     Le film s’appuie sur deux témoignages pour porter cette réflexion. 
-     J’ai réalisé ce projet de A à Z : écriture, direction artistique, tournage et montage.
-     Outils : DaVinci Resolve • Osmo Pocket 3">
-    
-    <img src="images/Jaden.png" alt="Documentaire JADEN">
-    <p class="commentaire">Documentaire JADEN</p>
-</div>
-        <!-- polaroids --> <!--Mettre lien YTB-->
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Reportage métier RH/Paie"
-     data-img="images/daniella&cassandra.jpeg"
-     data-link="https://drive.google.com/file/d/1rk46Ev2OKcdWhOaSEx9yix1T5Tldex5f/view?usp=sharing" 
-     data-desc="Reportage réalisé en travail de groupe en deuxième année dans le cadre du concours Je filme le métier qui me plaît. 
-     Nous avons choisi de mettre en lumière le métier d’une entrepreneuse en RH / paie. 
-     Dans ce projet, j’ai participé à l’écriture, au tournage, ainsi qu’à la création du décor et au choix de certains plans.
-     Outils : Premiere Pro • Osmo Pocket 3">
-    
-    <img src="images/jefilmmonmetier2.jpeg" alt="jefilmonmetier">
-    <p class="commentaire">Reportage métier RH/Paie</p>
-</div>
-
-<div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Média BLOK"
-     data-img="images/ecoutesemaine.png"
-     data-link="https://linktr.ee/blok.actu?utm_source=linktree_profile_share&ltsid=5c4b76bb-096b-4594-806c-9de7d6066be0" 
-     data-desc="Média étudiant qu'on entretien depuis le debut de notre troisième années.
-     Au seins de ce média je suis cheffe du pôle écriture mais fait aussi partie du pôle tournage 
-     où j'effectue le post de présentatrice. Par ailleurs j'ai aussi créer des post individuellement
-     qui on pue être publié sur ce média."> <!-- Corriger avec l'IA-->
-    
-    <img src="images/blok.PNG" alt="BLOK Média">
-    <p class="commentaire">Média BLOK</p>
-</div>
-                
-  </section>
-  
-  
+      <!-- Panneau Universitaire -->
+      <div class="ue-content active" id="panel-uni" role="tabpanel" aria-labelledby="tab-uni" tabindex="0">
+        <div class="ue-subtabs" role="group" aria-label="Filtrer les projets universitaires par UE" data-i18n-aria-label="projects.filterAria">
+        <button class="ue-subtab active" type="button" data-filter="tous" aria-pressed="true" data-i18n="sub.tous">Tous</button>
+        <button class="ue-subtab" type="button" data-filter="comprendre" aria-pressed="false" data-i18n="sub.comprendre">Comprendre</button>
+        <button class="ue-subtab" type="button" data-filter="concevoir" aria-pressed="false" data-i18n="sub.concevoir">Concevoir</button>
+        <button class="ue-subtab" type="button" data-filter="exprimer" aria-pressed="false" data-i18n="sub.exprimer">Exprimer</button>
+        <button class="ue-subtab" type="button" data-filter="entreprendre" aria-pressed="false" data-i18n="sub.entreprendre">Entreprendre</button>
+        <button class="ue-subtab" type="button" data-filter="developper" aria-pressed="false" data-i18n="sub.developper">Développer</button>
         </div>
+      <section class="ue-group" data-ue="comprendre">
+        <h3 class="ue-category-title"><span data-i18n="ue.comprendre">UE</span></h3>
+        <p class="ue-desc" data-i18n="ue.comprendre.desc">Description</p>
+      <div class="projects-grid">
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Stratégie marketing Ansanm Cowork" data-title-en="Ansanm Cowork marketing strategy"
+          data-desc-fr="Projet de groupe réalisé au début de la 2ᵉ année en BUT MMI. L’objectif était de concevoir un espace de coworking fictif en analysant les structures déjà présentes sur le territoire, puis en élaborant une stratégie marketing complète : définition des cibles et de la segmentation, création d’offres, plan et planning de communication, ainsi que la conception de supports visuels. J’ai contribué à l’identité visuelle et au storytelling de l’entreprise, ainsi qu’à l’élaboration de la stratégie marketing et du plan de communication." data-desc-en="Group project carried out at the start of the 2nd year of the MMI degree. The goal was to design a fictional coworking space by analysing the existing structures in the area, then developing a complete marketing strategy: defining targets and segmentation, creating offers, a communication plan and schedule, as well as designing visual materials. I contributed to the company’s visual identity and storytelling, as well as to building the marketing strategy and the communication plan."
+          data-img="images/ansanmA4.png" data-link="ansanmcowork.html">
+          <img src="images/ansanmA4.png" alt="Projet Ansanm Cowork" data-alt-fr="Projet Ansanm Cowork" data-alt-en="Ansanm Cowork project">
+          <span class="commentaire">Stratégie marketing Ansanm Cowork</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Stratégie éditoriale Latè" data-title-en="Latè editorial strategy"
+          data-desc-fr="Projet de groupe réalisé en 2ᵉ année de BUT MMI. Il consistait à concevoir une stratégie éditoriale pour un projet fictif de création d’un jardin créole, en définissant les thématiques de contenu, les formats de publication et la ligne éditoriale adaptée à la cible." data-desc-en="Group project carried out in the 2nd year of the MMI degree. It involved designing an editorial strategy for a fictional Creole garden project, defining content themes, publication formats and an editorial line suited to the target audience."
+          data-img="images/latè.jpg" data-link="Latè.html">
+          <img src="images/latè.jpg" alt="Stratégie éditoriale Latè" data-alt-fr="Stratégie éditoriale Latè" data-alt-en="Latè editorial strategy">
+          <span class="commentaire">Stratégie éditoriale Latè</span>
+        </button>
+      </div>
+      </section>
+      <section class="ue-group" data-ue="concevoir">
+        <h3 class="ue-category-title"><span data-i18n="ue.concevoir">UE</span></h3>
+        <p class="ue-desc" data-i18n="ue.concevoir.desc">Description</p>
+      <div class="projects-grid">
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Analyse Lean Management – LVMH" data-title-en="Lean Management analysis – LVMH"
+          data-desc-fr="Projet réalisé en binôme portant sur la place du Lean Management chez LVMH, numéro un mondial du luxe. Nous avons cherché à comprendre comment un grand groupe du luxe transpose une méthode née de l’industrie pour fluidifier son organisation, limiter les gaspillages et entretenir une démarche d’amélioration continue. Pour cela, nous nous sommes appuyés sur ses résultats financiers 2024, sur des exemples concrets observés chez Louis Vuitton et sur les dispositifs Lean déjà en place dans le groupe (Kaizen, flux tendus, chaîne d’approvisionnement digitalisée, programme LIFE)." data-desc-en="Project carried out in pairs about the place of Lean Management at LVMH, the world leader in luxury. We sought to understand how a major luxury group adapts a method born in industry to streamline its organisation, cut waste and sustain a continuous-improvement approach. To do so, we drew on the group’s 2024 financial results, on concrete examples observed at Louis Vuitton, and on the Lean practices already in place within the group (Kaizen, just-in-time flows, a digitalised supply chain, and the LIFE programme)."
+          data-img="images/analyselvmh.png" data-link="analyselvmh.html">
+          <img src="images/analyselvmh.png" alt="Analyse Lean Management chez LVMH" data-alt-fr="Analyse Lean Management chez LVMH" data-alt-en="Lean Management analysis at LVMH">
+          <span class="commentaire">Analyse Lean Management – LVMH</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="BMC &amp; RSE — Aromazone" data-title-en="BMC &amp; CSR — Aromazone"
+          data-desc-fr="Projet de groupe consacré à Aromazone, une entreprise spécialisée dans la vente de produits cosmétiques naturels. Nous avons construit son Business Model Canvas en modélisant, à travers les 9 blocs, l’ensemble de son modèle économique. Le travail intègre aussi une analyse RSE qui détaille les impacts environnementaux, sociaux et économiques de l’entreprise, et met en lumière ses principaux points de vigilance stratégiques." data-desc-en="Group project focused on Aromazone, a company specialising in the sale of natural cosmetic products. We built its Business Model Canvas, modelling its entire economic model through the nine blocks. The work also includes a CSR analysis detailing the company’s environmental, social and economic impacts, and highlighting its main strategic points of attention."
+          data-img="images/bmcimage.png" data-link="aromazone.html">
+          <img src="images/bmcimage.png" alt="Présentation BMC &amp; RSE Aromazone" data-alt-fr="Présentation BMC &amp; RSE Aromazone" data-alt-en="Aromazone BMC &amp; CSR presentation">
+          <span class="commentaire">BMC &amp; RSE — Aromazone</span>
+        </button>
+      </div>
+      </section>
+      <section class="ue-group" data-ue="exprimer">
+        <h3 class="ue-category-title"><span data-i18n="ue.exprimer">UE</span></h3>
+        <p class="ue-desc" data-i18n="ue.exprimer.desc">Description</p>
+      <div class="projects-grid">
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Affiche Wonder Breast" data-title-en="Wonder Breast poster"
+          data-desc-fr="Affiche de sensibilisation réalisée en deuxième année dans le cadre d’un devoir pour Octobre Rose, consacré à la lutte contre le cancer du sein. Pour ce projet, j’ai imaginé une héroïne appelée Wonder Breast, symbole de force. Le personnage a été généré à l’aide d’une IA générative, puis intégré et retravaillé dans la composition finale sur Photoshop." data-desc-en="Awareness poster created in the second year as part of an assignment for Pink October, dedicated to the fight against breast cancer. For this project, I imagined a heroine called Wonder Breast, a symbol of strength. The character was generated using a generative AI, then integrated and reworked into the final composition in Photoshop."
+          data-img="images/wonderbreastaffiche.png" data-link="wonderbreast.html">
+          <img src="images/wonderbreastaffiche.png" alt="Affiche Wonder Breast" data-alt-fr="Affiche Wonder Breast" data-alt-en="Wonder Breast poster">
+          <span class="commentaire">Affiche Wonder Breast</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Faithful papeterie" data-title-en="Faithful stationery"
+          data-desc-fr="Projet de création de marque fictive réalisé en deuxième année. Le devoir consistait à créer une marque dans le domaine de notre choix, en définissant la cible, le ton et l’identité visuelle. J’ai choisi de concevoir une marque de papeterie destinée aux chrétiens, puis d’en développer l’univers graphique et la charte visuelle. Projet réalisé avec Illustrator, Photoshop et Canva." data-desc-en="Fictional brand creation project carried out in the second year. The assignment was to create a brand in a field of our choice, defining the target audience, tone and visual identity. I chose to design a stationery brand aimed at Christians, then developed its graphic universe and visual guidelines. Project created with Illustrator, Photoshop and Canva."
+          data-img="images/prayerjournalmockup copie.png" data-link="faithful-papeterie.html">
+          <img src="images/faithfilpola.png" alt="Faithful papeterie" data-alt-fr="Faithful papeterie" data-alt-en="Faithful stationery">
+          <span class="commentaire">Faithful papeterie</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Bannière Tropicana" data-title-en="Tropicana banner"
+          data-desc-fr="Bannière publicitaire réalisée en deuxième année dans le cadre d’un devoir. L’objectif était de promouvoir un jus Tropicana disponible chez Super U à travers un visuel attractif. La création et la mise en page ont été réalisées sur Photoshop." data-desc-en="Advertising banner created in the second year as part of an assignment. The goal was to promote a Tropicana juice available at Super U through an attractive visual. The design and layout were created in Photoshop."
+          data-img="images/tropicanaNC.png" data-link="Tropicana.html">
+          <img src="images/tropicanaNC.png" alt="Bannière Tropicana" data-alt-fr="Bannière Tropicana" data-alt-en="Tropicana banner">
+          <span class="commentaire">Bannière Tropicana</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Documentaire JADEN" data-title-en="JADEN documentary"
+          data-desc-fr="Documentaire réalisé au début de ma 3ᵉ année en BUT MMI. JADEN aborde le thème des jardins créoles et questionne une société qui nous pousse à consommer en supermarché, au détriment de la transmission de certaines pratiques et savoirs culturels. Le film s’appuie sur deux témoignages pour porter cette réflexion. J’ai réalisé ce projet de A à Z : écriture, direction artistique, tournage et montage. Outils : DaVinci Resolve • Osmo Pocket 3" data-desc-en="Documentary made at the beginning of my 3rd year in the MMI degree. JADEN explores the theme of Creole gardens and questions a society that pushes us to consume in supermarkets, at the expense of passing on certain cultural practices and knowledge. The film relies on two testimonies to carry this reflection. I handled this project from A to Z: writing, art direction, filming and editing. Tools: DaVinci Resolve • Osmo Pocket 3"
+          data-img="images/jadencitation.jpeg" data-link="jaden.html">
+          <img src="images/Jaden.png" alt="Documentaire JADEN" data-alt-fr="Documentaire JADEN" data-alt-en="JADEN documentary">
+          <span class="commentaire">Documentaire JADEN</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Reportage métier RH/Paie" data-title-en="HR/Payroll career report"
+          data-desc-fr="Reportage réalisé en travail de groupe en deuxième année dans le cadre du concours Je filme le métier qui me plaît. Nous avons choisi de mettre en lumière le métier d’une entrepreneuse en RH / paie. Dans ce projet, j’ai participé à l’écriture, au tournage, ainsi qu’à la création du décor et au choix de certains plans. Outils : Premiere Pro • Osmo Pocket 3" data-desc-en="Report produced as group work in the second year for the “Je filme le métier qui me plaît” competition. We chose to highlight the profession of a female entrepreneur in HR / payroll. In this project, I took part in the writing, the filming, as well as creating the set and choosing certain shots. Tools: Premiere Pro • Osmo Pocket 3"
+          data-img="images/daniella&amp;cassandra.jpeg" data-link="https://drive.google.com/file/d/1rk46Ev2OKcdWhOaSEx9yix1T5Tldex5f/view?usp=sharing">
+          <img src="images/jefilmmonmetier2.jpeg" alt="Reportage métier RH/Paie" data-alt-fr="Reportage métier RH/Paie" data-alt-en="HR/Payroll career report">
+          <span class="commentaire">Reportage métier RH/Paie</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Média BLOK" data-title-en="BLOK media"
+          data-desc-fr="Média étudiant que nous animons depuis le début de notre troisième année. Au sein de ce média, je suis cheffe du pôle écriture et je fais également partie du pôle tournage, où je tiens le rôle de présentatrice. J’ai par ailleurs créé des publications diffusées individuellement sur ce média." data-desc-en="Student media outlet that we have been running since the beginning of our third year. Within this outlet, I am head of the writing team and I am also part of the filming team, where I take on the role of presenter. I have also created publications released individually on the channel."
+          data-img="images/ecoutesemaine.png" data-link="https://linktr.ee/blok.actu">
+          <img src="images/blok.PNG" alt="Média BLOK" data-alt-fr="Média BLOK" data-alt-en="BLOK media">
+          <span class="commentaire">Média BLOK</span>
+        </button>
+      </div>
+      </section>
+      <section class="ue-group" data-ue="entreprendre">
+        <h3 class="ue-category-title"><span data-i18n="ue.entreprendre">UE</span></h3>
+        <p class="ue-desc" data-i18n="ue.entreprendre.desc">Description</p>
+      <div class="projects-grid">
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Mission pédagogique Québec" data-title-en="Quebec educational mission"
+          data-desc-fr="Projet de classe réalisé en 2ᵉ année de BUT MMI : l’organisation d’un voyage pédagogique au salon du numérique Interface à Québec. Durant ce projet, j’ai principalement participé au pôle communication. J’ai contribué à l’écriture de certaines vidéos et je suis également intervenue face caméra pour présenter le projet. Dans le cadre de la promotion du projet, j’ai personnellement participé à plusieurs actions de communication : un passage sur le plateau de Guadeloupe La 1ère, des interventions lors d’afterworks ainsi qu’une prise de parole lors du FEMI – Festival régional et international du cinéma de Guadeloupe, où j’étais jury cette année-là. L’objectif était de faire connaître le projet et de récolter des dons afin de financer le voyage. Ce projet s’est conclu par notre participation au salon au Canada, une expérience très enrichissante." data-desc-en="Class project carried out in the 2nd year of the MMI degree: organising an educational trip to the Interface digital trade show in Quebec. During this project, I mainly worked within the communication team. I helped write some of the videos and also appeared on camera to present the project. To promote the project, I personally took part in several communication actions: an appearance on the Guadeloupe La 1ère set, talks during afterworks, as well as a speech at the FEMI – the regional and international film festival of Guadeloupe, where I was a jury member that year. The goal was to raise awareness of the project and collect donations to fund the trip. The project ended with our participation in the trade show in Canada, a very enriching experience."
+          data-img="images/enroutequebec.jpeg" data-link="https://www.instagram.com/mmiproject.fwi">
+          <img src="images/enroutequebec.jpeg" alt="Mission pédagogique au Québec" data-alt-fr="Mission pédagogique au Québec" data-alt-en="Educational mission in Quebec">
+          <span class="commentaire">Mission pédagogique Québec</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Participation en tant que jury au FEMI 2025 et 2026" data-title-en="FEMI 2025 and 2026 jury member"
+          data-desc-fr="J’ai participé à deux éditions du FEMI – Festival régional et international du cinéma de Guadeloupe. En 2025, j’ai été membre du jury pour les courts métrages documentaires, puis en 2026 pour les courts métrages d’animation. Aux côtés de deux camarades, notre rôle était d’évaluer les films selon plusieurs critères comme la qualité technique, les émotions suscitées, le message transmis et la manière dont l’histoire était racontée. Cette expérience m’a permis de découvrir des univers cinématographiques variés provenant de différents pays, tout en développant mon esprit critique et ma prise de parole en public." data-desc-en="I took part in two editions of the FEMI – the regional and international film festival of Guadeloupe. In 2025, I was a jury member for documentary short films, then in 2026 for animated short films. Alongside two classmates, our role was to evaluate the films according to several criteria such as technical quality, the emotions they aroused, the message conveyed and the way the story was told. This experience allowed me to discover varied cinematic worlds from different countries, while developing my critical thinking and public speaking."
+          data-img="images/femidiscours.jpg" data-link="https://www.instagram.com/femi.guadeloupe">
+          <img src="images/femi30.jpg" alt="Jury au FEMI" data-alt-fr="Jury au FEMI" data-alt-en="Jury member at the FEMI">
+          <span class="commentaire">Participation en tant que jury au FEMI 2025 et 2026</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Dossier PPP" data-title-en="PPP project"
+          data-desc-fr="Dossier réalisé en 3ᵉ année dans le cadre du module Projet Personnel et Professionnel (R5.04). Ce travail de réflexion m’a permis de définir mon projet personnel, professionnel et para-professionnel : bilan de mes compétences et de mes expériences, identification des métiers et des secteurs qui m’intéressent, et formulation d’objectifs concrets pour construire mon parcours après le BUT MMI." data-desc-en="Document produced in the third year as part of the Personal and Professional Project module (R5.04). This reflective work allowed me to define my personal, professional and para-professional project: an assessment of my skills and experiences, the identification of the jobs and sectors I am interested in, and the setting of concrete objectives to build my path after the MMI degree."
+          data-img="images/dossierppp.png" data-link="dossierppp.html">
+          <img src="images/dossierppp.png" alt="Couverture du dossier PPP" data-alt-fr="Couverture du dossier PPP" data-alt-en="PPP project cover">
+          <span class="commentaire">Dossier PPP</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Atelier fablab — impression 3D" data-title-en="Fablab workshop — 3D printing"
+          data-desc-fr="Atelier découverte organisé dans un fablab, autour de l’impression 3D. Au cours de cette session, j’ai appris à utiliser une imprimante 3D et à préparer un modèle avec un logiciel de slicing (PrusaSlicer) : import du fichier, réglages d’impression et lancement. J’y ai réalisé mon premier objet imprimé, un porte-clés en forme de cœur." data-desc-en="Discovery workshop held in a fablab, focused on 3D printing. During this session, I learned to use a 3D printer and to prepare a model with slicing software (PrusaSlicer): importing the file, configuring the print settings and launching it. I made my first printed object there, a heart-shaped keychain."
+          data-img="images/atelierfablab.jpg" data-link="fablab.html">
+          <img src="images/atelierfablab.jpg" alt="Imprimante 3D Prusa lors de l’atelier fablab" data-alt-fr="Imprimante 3D Prusa lors de l’atelier fablab" data-alt-en="Prusa 3D printer during the fablab workshop">
+          <span class="commentaire">Atelier fablab — impression 3D</span>
+        </button>
+      </div>
+      </section>
+      <section class="ue-group" data-ue="developper">
+        <h3 class="ue-category-title"><span data-i18n="ue.developper">UE</span></h3>
+        <p class="ue-desc" data-i18n="ue.developper.desc">Description</p>
+      <div class="projects-grid">
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Portfolio personnel" data-title-en="Personal portfolio"
+          data-desc-fr="Ce projet correspond à mon portfolio actuel, que j’ai entièrement conçu et codé moi-même dans le cadre de mes cours de programmation. Il me permet de présenter mes différents projets et compétences en design, audiovisuel, marketing et communication. Le site est développé avec Visual Studio Code et publié sur GitHub." data-desc-en="This project is my current portfolio, which I designed and coded entirely myself as part of my programming courses. It allows me to present my various projects and skills in design, audiovisual, marketing and communication. The site is developed with Visual Studio Code and published on GitHub."
+          data-img="images/photoportfolio.jpg" data-link="">
+          <img src="images/photoportfolio.jpg" alt="Site web portfolio" data-alt-fr="Site web portfolio" data-alt-en="Portfolio website">
+          <span class="commentaire">Portfolio personnel</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Culture Guadeloupéenne" data-title-en="Guadeloupean culture"
+          data-desc-fr="Dans le cadre d’un projet de groupe en première année, réalisé au sein de l’agence fictive Watermelon Agency, nous avons conçu et développé un site web dédié à la promotion de la culture guadeloupéenne, couvrant la cuisine, les danses traditionnelles, les artistes locaux et le carnaval. J’ai principalement participé au design du site, tout en contribuant aussi à son développement." data-desc-en="As part of a first-year group project, carried out within the fictional agency Watermelon Agency, we designed and developed a website dedicated to promoting Guadeloupean culture, covering cuisine, traditional dances, local artists and the carnival. I mainly worked on the site’s design, while also contributing to its code."
+          data-img="images/culture-guadeloupeenne.png" data-link="cultureguadeloupeenne.html">
+          <img src="images/culture-guadeloupeenne.png" alt="Site Culture Guadeloupéenne" data-alt-fr="Site Culture Guadeloupéenne" data-alt-en="Guadeloupean Culture website">
+          <span class="commentaire">Culture Guadeloupéenne</span>
+        </button>
+      </div>
+      </section>
+      </div>
 
-        <!-- UE Comprendre -->
-        <div class="ue-content" data-ue="comprendre">
-            
-            <section class="ue-part">
-    <h3 class="ue-category-title">Projets scolaires</h3>
-    <div class="projects-grid">
-     
-     <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Stratégie marketing Ansanm Cowork"
-     data-img="images/ansanmA4.png"
-     data-link="ansanmcowork.html" 
-     data-desc="Projet de groupe réalisé au début de la 2ᵉ année en BUT MMI. 
-     L’objectif était de concevoir un espace de coworking fictif en analysant les structures déjà présentes sur le territoire, puis en élaborant une stratégie marketing complète : 
-     définition des cibles et de la segmentation, création d’offres, plan et planning de communication, ainsi que la conception de supports visuels. 
-     J’ai contribué à l’identité visuelle et au storytelling de l’entreprise, 
-     ainsi qu’à l’élaboration de la stratégie marketing et du plan de communication.">
-    
-    <img src="images/ansanmA4.png" alt="Projet Ansanm Cowork">
-    <p class="commentaire">Stratégie marketing Ansanm Cowork</p>
-</div>
-       
-  <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Stratégie éditoriale Latè"
-     data-img="images/latè.jpg"
-     data-link="Latè.html" 
-     data-desc="Projet de groupe réalisé en 2ᵉ année de BUT MMI. 
-     Il consistait à concevoir une stratégie éditoriale pour un projet fictif de création d’un jardin créole, 
-     en définissant les thématiques de contenu, les formats de publication et la ligne éditoriale adaptée à la cible.">
-    
-    <img src="images/latè.jpg" alt="stratégie éditorial latè">
-    <p class="commentaire">Stratégie éditoriale Latè</p>
-</div>
-                 
-  </section>
-  
-  <section class="ue-part">
-    <h3 class="ue-category-title">Projets entreprise</h3>
-    <div class="projects-grid">
-      
-       <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Enquête de satisfaction"
-     data-img="images/E.png"
-     data-link="https://docs.google.com/forms/d/e/1FAIpQLScR5y7fvVA3L-XkoYE1iRrnnK_Hy6dADHC-J-BaPerBFZfciA/viewform?usp=publish-editor" 
-     data-desc="Enquête de satisfaction réalisée en 3ᵉ année dans le cadre de mon alternance chez Dwetaly Consulting. 
-     L’objectif était de recueillir l’avis de dirigeants d’entreprises et responsables d’associations en Guadeloupe sur l’externalisation de la paie et les services RH. 
-     Cette étude a été menée en collaboration avec un commercial afin d’identifier les besoins et les attentes du marché.">
-    
-    <img src="images/E.png" alt="Enquête sur la gestion de l'externalisation de la paie et de la rh en Guadeloupe">
-    <p class="commentaire">Enquête de satisfaction</p>
-</div>
-       
-  </section>
-            
-        </div>
+      <!-- Panneau Professionnel -->
+      <div class="ue-content" id="panel-pro" role="tabpanel" aria-labelledby="tab-pro" tabindex="0" hidden>
+        <section class="ue-group">
+          <h3 class="ue-category-title" data-i18n="tab.pro">Professionnel</h3>
+      <div class="projects-grid">
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Identité visuelle A K&#x27;abo" data-title-en="A K&#x27;abo visual identity"
+          data-desc-fr="Projet réalisé en deuxième année dans le cadre de mon alternance. La dirigeante souhaitait lancer une nouvelle activité de prestations de massage. J’ai conçu l’identité visuelle complète (logo et charte graphique) en prenant en compte ses attentes, les valeurs et l’image qu’elle souhaitait transmettre. Réalisé avec Illustrator, Photoshop et Canva." data-desc-en="Project carried out in the second year as part of my work-study program. The manager wanted to launch a new massage services business. I designed the complete visual identity (logo and graphic guidelines), taking into account her expectations, values and the image she wanted to convey. Created with Illustrator, Photoshop and Canva."
+          data-img="images/id visuelle A K&#x27;abo-2.png" data-link="akabo-2.html">
+          <img src="images/A&#x27;Kabo.png" alt="Identité visuelle A K&#x27;abo" data-alt-fr="Identité visuelle A K&#x27;abo" data-alt-en="A K&#x27;abo visual identity">
+          <span class="commentaire">Identité visuelle A K&#x27;abo</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Identité visuelle Dwetaly Consulting" data-title-en="Dwetaly Consulting visual identity"
+          data-desc-fr="Création de l’identité visuelle de Dwetaly Consulting, une entreprise de RH et d’externalisation de paie dans laquelle je travaille en alternance. J’ai conçu le logo et la charte graphique en respectant les attentes de la dirigeante. Projet réalisé avec Illustrator, Photoshop et Canva." data-desc-en="Creation of the visual identity for Dwetaly Consulting, an HR and payroll outsourcing company where I work as part of my work-study program. I designed the logo and graphic guidelines in line with the manager’s expectations. Project created with Illustrator, Photoshop and Canva."
+          data-img="images/idvisueldwetaly consulting.png" data-link="dwetaly.html">
+          <img src="images/dwetalyconsultingfondB.png" alt="Logo Dwetaly Consulting" data-alt-fr="Logo Dwetaly Consulting" data-alt-en="Dwetaly Consulting logo">
+          <span class="commentaire">Identité visuelle Dwetaly Consulting</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Propositions de logos Alyans +" data-title-en="Alyans + logo proposals"
+          data-desc-fr="Dans le cadre de la création d’un réseau d’entreprises, j’ai participé aux réunions de conception afin de comprendre les objectifs et les valeurs du projet. J’ai proposé le nom du réseau, puis conçu trois propositions de logo suite à sa validation. Les créations ont été réalisées avec Affinity." data-desc-en="As part of creating a business network, I took part in the design meetings to understand the project’s objectives and values. I proposed the network’s name, then designed three logo proposals once it was approved. The designs were created with Affinity."
+          data-img="images/logoOR1.png" data-link="alyans.html">
+          <img src="images/logoOR1.png" alt="Logo Alyans +" data-alt-fr="Logo Alyans +" data-alt-en="Alyans + logo">
+          <span class="commentaire">Propositions de logos Alyans +</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Étude de marché" data-title-en="Market study"
+          data-desc-fr="Étude de marché réalisée en 3ᵉ année dans le cadre de mon alternance chez Dwetaly Consulting. L’objectif était de recueillir l’avis de dirigeants d’entreprises et responsables d’associations en Guadeloupe sur l’externalisation de la paie et les services RH. Cette étude a été menée en collaboration avec un commercial afin d’identifier les besoins et les attentes du marché." data-desc-en="Market study carried out in the 3rd year as part of my work-study program at Dwetaly Consulting. The goal was to gather the opinions of business leaders and association managers in Guadeloupe on payroll outsourcing and HR services. This study was conducted in collaboration with a sales representative in order to identify the market’s needs and expectations."
+          data-img="images/E.png" data-link="https://drive.google.com/file/d/1KZRYKz7DXt5Wd3YKeKqW4YsHiWGoRnV0/view?usp=share_link">
+          <img src="images/E.png" alt="Étude de marché sur l’externalisation de la paie et les RH en Guadeloupe" data-alt-fr="Étude de marché sur l’externalisation de la paie et les RH en Guadeloupe" data-alt-en="Market study on payroll outsourcing and HR in Guadeloupe">
+          <span class="commentaire">Étude de marché</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Communication chez Dwetaly Consulting" data-title-en="Communication at Dwetaly Consulting"
+          data-desc-fr="Dans le cadre de mon alternance chez Dwetaly Consulting, je suis en charge de la communication de l’entreprise. Je rédige les publications pour les réseaux sociaux, réalise les visuels et m’occupe de leur diffusion. Je participe également à l’infographie interne et à certaines actions marketing. Étant la seule personne dédiée à la communication, ce poste me pousse à prendre des initiatives, analyser les retours et ajuster la stratégie lorsque c’est nécessaire." data-desc-en="As part of my work-study program at Dwetaly Consulting, I am in charge of the company’s communication. I write the social media posts, create the visuals and handle their distribution. I also contribute to internal infographics and certain marketing actions. As the only person dedicated to communication, this role pushes me to take initiative, analyse feedback and adjust the strategy when necessary."
+          data-img="images/octobrerosedwetaly.jpeg" data-link="https://linktr.ee/dwetalyconsulting">
+          <img src="images/octobrerosedwetaly.jpeg" alt="Communication Octobre Rose chez Dwetaly Consulting" data-alt-fr="Communication Octobre Rose chez Dwetaly Consulting" data-alt-en="Pink October communication at Dwetaly Consulting">
+          <span class="commentaire">Communication chez Dwetaly Consulting</span>
+        </button>
+      </div>
+        </section>
+      </div>
 
-        <!-- UE Développer -->
-        <div class="ue-content" data-ue="developper">
-            <h3 class="ue-category-title">Projets scolaires</h3>
-            <div class="projects-grid">
-                <!-- Remplace par tes vraies images -->
-                
- <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Portfolio personnel"
-     data-img="images/photoportfolio.jpg"
-     data-link="" 
-     data-desc="Ce projet correspond à mon portfolio actuel, que j’ai entièrement conçu et codé moi-même dans le cadre de mes cours de programmation. 
-     Il me permet de présenter mes différents projets et compétences en design, audiovisuel, marketing et communication. 
-     Le site est développé avec Visual Studio Code et publié sur GitHub.">
-    
-    <img src="images/photoportfolio.jpg" alt="Site web portfolio">
-    <p class="commentaire">Portfolio personnel</p>
-</div>
-</div>
-        </div>
-                
-
-<!-- UE Entreprendre -->
-<div class="ue-content" data-ue="entreprendre">
-
-    <section class="ue-part">
-    <h3 class="ue-category-title">Projets scolaires</h3>
-    <div class="projects-grid">
-      <!-- polaroids -->
-       
-      <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Mission pédagogique Québec"
-     data-img="images/enroutequebec.jpeg"
-     data-link="https://www.instagram.com/mmiproject.fwi?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" 
-     data-desc="Projet de classe réalisé en 2ᵉ année de BUT MMI : l’organisation d’un voyage pédagogique au salon du numérique Interface à Québec. 
-     Durant ce projet, j’ai principalement participé au pôle communication. 
-     J’ai contribué à l’écriture de certaines vidéos et je suis également intervenue face caméra pour présenter le projet.
-Dans le cadre de la promotion du projet, j’ai personnellement participé à plusieurs actions de communication : 
-un passage sur le plateau de Guadeloupe La 1ère, des interventions lors d’afterworks ainsi qu’une prise de parole lors du FEMI – Festival régional et international du cinéma de Guadeloupe, 
-où j’étais jury cette année-là. L’objectif était de faire connaître le projet et de récolter des dons afin de financer le voyage. 
-Ce projet s’est conclu par notre participation au salon au Canada, une expérience très enrichissante.">
-    
-    <img src="images/enroutequebec.jpeg" alt="voyagecanada">
-    <p class="commentaire">Mission pédagogique Québec</p>
-       </div>
-
-<!-- polaroids --> <!-- mettre lien de l'instagram du femi-->
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Participation en tant que jury au FEMI 2025 et 2026"
-     data-img="images/femidiscours.jpg"
-     data-link="https://www.instagram.com/femi.guadeloupe?igsh=MW1pcjNyYWFjZzR1NA==" 
-     data-desc="J’ai participé à deux éditions du FEMI – Festival régional et international du cinéma de Guadeloupe. 
-     En 2025, j’ai été membre du jury pour les courts métrages documentaires, puis en 2026 pour les courts métrages d’animation.
-Aux côtés de deux camarades, notre rôle était d’évaluer les films selon plusieurs critères comme la qualité technique, les émotions suscitées, 
-le message transmis et la manière dont l’histoire était racontée. Cette expérience m’a permis de découvrir des univers cinématographiques variés provenant de différents pays, 
-tout en développant mon esprit critique et ma prise de parole en public.">
-    
-    <img src="images/femi30.jpg" alt="Jury au FEMI">
-    <p class="commentaire">Participation en tant que jury au FEMI 2025 et 2026</p>
-</div>
-       
-     </div>           
-  </section>
-
-  <section class="ue-part">
-    <h3 class="ue-category-title">Projets entreprise</h3>
-    <div class="projects-grid">
-      
-      <!-- polaroids --> 
-      <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Communication chez Dwetaly Consulting"
-     data-img="images/octobrerosedwetaly.jpeg"
-     data-link="https://linktr.ee/dwetalyconsulting?utm_source=linktree_profile_share&ltsid=1ee9baea-a194-452d-9747-a1f8e43ca8f8" 
-     data-desc="Dans le cadre de mon alternance chez Dwetaly Consulting, je suis en charge de la communication de l’entreprise. 
-     Je rédige les publications pour les réseaux sociaux, réalise les visuels et m’occupe de leur diffusion. 
-     Je participe également à l’infographie interne et à certaines actions marketing. 
-     Étant la seule personne dédiée à la communication, ce poste me pousse à prendre des initiatives, 
-     analyser les retours et ajuster la stratégie lorsque c’est nécessaire.">
-    
-    <img src="images/octobrerosedwetaly.jpeg" alt="Photo octobre rose dwetaly consulting">
-    <p class="commentaire">Communication chez Dwetaly Consulting</p>
-       </div>
-    </div>
-    </section>
-
-  <section class="ue-part">
-    <h3 class="ue-category-title">Projets personnels</h3>
-    <div class="projects-grid">
-      
-
-       <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Lakansyèl studio custom"
-     data-img="images/tchoupi.png"
-     data-link="https://linktr.ee/lakansyel_custom?utm_source=linktree_profile_share&ltsid=c672941c-209a-4366-8e0f-0330755d9fc6" 
-     data-desc="Création de Lakasyèl Studio Custom, une marque de papeterie personnalisée pour événements, lancée en octobre. 
-     J’ai développé ce projet de A à Z : création de l’identité visuelle et de l’univers coloré pensé pour ma cible, conception des packagings, calcul des coûts et définition des prix.
-Cette première expérience entrepreneuriale me confronte aussi aux réalités concrètes du terrain, notamment la difficulté de se procurer certains matériels nécessaires à la production, 
-ainsi que les contraintes logistiques liées à l’activité. Cela me pousse à m’adapter, chercher des solutions et mieux comprendre les enjeux de l’entrepreneuriat.">
-    
-    <img src="images/Packaging.png" alt="affichelakansyèl">
-    <p class="commentaire">Lakansyèl studio custom</p>
-       </div>
-
-       <div class="polaroid" 
-     style="cursor: pointer;"
-     data-bs-toggle="modal" 
-     data-bs-target="#projectModal"
-     data-title="Mes Hobbies"
-     data-img="images/Mes Hobbies.png"
-     data-link="meshobbies.html" 
-     data-desc="Dans cette section, je présente différentes activités créatives que je pratique en dehors de mes études et de mon travail. 
-     On peut y retrouver plusieurs formes de création qui me permettent d’explorer d’autres univers et de développer ma créativité : 
-     crochet, scrapbooking, création et customisation de papeterie, couture, ainsi que des shootings photo avec travail de colorimétrie et retouche des images.
-     Ces pratiques personnelles me permettent d’expérimenter, de tester de nouvelles idées et de continuer à développer mon sens créatif au-delà du cadre académique et professionnel.">
-    
-    <img src="images/Mes Hobbies.png" alt="Mes Hobbies">
-    <p class="commentaire">Mes Hobbies</p>
-       </div>
-    </div> 
-                 
-    </div>
-  </section>
-   </div>
-
-        </div>
+      <!-- Panneau Personnel -->
+      <div class="ue-content" id="panel-perso" role="tabpanel" aria-labelledby="tab-perso" tabindex="0" hidden>
+        <section class="ue-group">
+          <h3 class="ue-category-title" data-i18n="tab.perso">Personnel</h3>
+      <div class="projects-grid">
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Logo Cleancold plus" data-title-en="Cleancold plus logo"
+          data-desc-fr="Création d’un logo pour CleanCold, une entreprise proposant des prestations de pose et nettoyage de climatisation. Ce projet a été réalisé pour un client dans le cadre de mes activités en dehors de l’école et de l’alternance. Après un échange sur ses attentes et l’image souhaitée, j’ai conçu un logo décliné en version couleur et noir et blanc. Projet réalisé avec Affinity." data-desc-en="Creation of a logo for CleanCold, a company offering air-conditioning installation and cleaning services. This project was carried out for a client as part of my activities outside of school and my work-study program. After discussing his expectations and the desired image, I designed a logo available in colour and black-and-white versions. Project created with Affinity."
+          data-img="images/id cleancoldplus.png" data-link="cleancold.html">
+          <img src="images/logocleancoldplus.png" alt="Logo Cleancold plus" data-alt-fr="Logo Cleancold plus" data-alt-en="Cleancold plus logo">
+          <span class="commentaire">Logo Cleancold plus</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Logo Miss Rayon de styl&#x27;" data-title-en="Miss Rayon de styl&#x27; logo"
+          data-desc-fr="Création d’un logo pour une styliste martiniquaise. Après un échange afin de comprendre ses attentes et l’univers de sa marque, j’ai réalisé un logo décliné en couleur et en noir et blanc, ainsi que plusieurs éléments graphiques et une bannière. Projet réalisé avec Illustrator, Photoshop et Canva." data-desc-en="Creation of a logo for a stylist from Martinique. After a discussion to understand her expectations and her brand’s universe, I created a logo available in colour and black-and-white, as well as several graphic elements and a banner. Project created with Illustrator, Photoshop and Canva."
+          data-img="images/MissRayonSloganfondR.png" data-link="missrayondestyl.html">
+          <img src="images/MissRayonSloganfondR.png" alt="Logo Miss Rayon de styl&#x27;" data-alt-fr="Logo Miss Rayon de styl&#x27;" data-alt-en="Miss Rayon de styl&#x27; logo">
+          <span class="commentaire">Logo Miss Rayon de styl&#x27;</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Flyer évènement association" data-title-en="Association event flyer"
+          data-desc-fr="Affiche réalisée au sein de mon association de jeunes chrétiens, dont je fais partie de l’équipe communication. Elle a été conçue pour promouvoir une journée de rencontre entre jeunes. La création graphique a été réalisée sur Photoshop." data-desc-en="Poster created within my Christian youth association, where I am part of the communication team. It was designed to promote a youth meet-up day. The graphic design was created in Photoshop."
+          data-img="images/Afficherencontrejeune3.jpg" data-link="flyerassociation.html">
+          <img src="images/Afficherencontrejeune3.jpg" alt="Flyer rencontre jeunes" data-alt-fr="Flyer rencontre jeunes" data-alt-en="Youth meet-up flyer">
+          <span class="commentaire">Flyer évènement association</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Flyer évènement association" data-title-en="Association event flyer"
+          data-desc-fr="Affiche réalisée dans le cadre de mon engagement dans l’association de jeunes chrétiens, au sein de l’équipe communication. Ce visuel a été créé pour annoncer une journée de rencontre entre jeunes. Projet réalisé avec Photoshop et Canva." data-desc-en="Poster created as part of my involvement in the Christian youth association, within the communication team. This visual was created to announce a youth meet-up day. Project created with Photoshop and Canva."
+          data-img="images/MONT-3.png" data-link="flyerassociation.html">
+          <img src="images/MONT-3.png" alt="Flyer rencontre jeunes" data-alt-fr="Flyer rencontre jeunes" data-alt-en="Youth meet-up flyer">
+          <span class="commentaire">Flyer évènement association</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Lakansyèl studio custom" data-title-en="Lakansyèl studio custom"
+          data-desc-fr="Création de Lakansyèl Studio Custom, une marque de papeterie personnalisée pour événements, lancée en octobre. J’ai développé ce projet de A à Z : création de l’identité visuelle et de l’univers coloré pensé pour ma cible, conception des packagings, calcul des coûts et définition des prix. Cette première expérience entrepreneuriale me confronte aussi aux réalités concrètes du terrain, notamment la difficulté de se procurer certains matériels nécessaires à la production, ainsi que les contraintes logistiques liées à l’activité. Cela me pousse à m’adapter, chercher des solutions et mieux comprendre les enjeux de l’entrepreneuriat." data-desc-en="Creation of Lakansyèl Studio Custom, a personalised stationery brand for events, launched in October. I developed this project from A to Z: creating the visual identity and the colourful universe designed for my target audience, designing the packaging, calculating costs and setting prices. This first entrepreneurial experience also confronts me with the concrete realities of the field, particularly the difficulty of obtaining certain materials needed for production, as well as the logistical constraints of the activity. This pushes me to adapt, look for solutions and better understand the challenges of entrepreneurship."
+          data-img="images/tchoupi.png" data-link="lakansyel.html">
+          <img src="images/Packaging2.png" alt="Packaging Lakansyèl studio custom" data-alt-fr="Packaging Lakansyèl studio custom" data-alt-en="Lakansyèl studio custom packaging">
+          <span class="commentaire">Lakansyèl studio custom</span>
+        </button>
+        <button class="polaroid" type="button" data-bs-toggle="modal" data-bs-target="#projectModal"
+          data-title-fr="Mes Hobbies" data-title-en="My Hobbies"
+          data-desc-fr="Dans cette section, je présente différentes activités créatives que je pratique en dehors de mes études et de mon travail. On peut y retrouver plusieurs formes de création qui me permettent d’explorer d’autres univers et de développer ma créativité : crochet, scrapbooking, création et customisation de papeterie, couture, ainsi que des shootings photo avec travail de colorimétrie et retouche des images. Ces pratiques personnelles me permettent d’expérimenter, de tester de nouvelles idées et de continuer à développer mon sens créatif au-delà du cadre académique et professionnel." data-desc-en="In this section, I present various creative activities that I practise outside of my studies and work. You can find several forms of creation that allow me to explore other worlds and develop my creativity: crochet, scrapbooking, creating and customising stationery, sewing, as well as photo shoots with colour grading and image retouching. These personal practices allow me to experiment, test new ideas and continue developing my creative sense beyond the academic and professional setting."
+          data-img="images/Mes Hobbies.png" data-link="meshobbies.html">
+          <img src="images/Mes Hobbies.png" alt="Mes Hobbies" data-alt-fr="Mes Hobbies" data-alt-en="My Hobbies">
+          <span class="commentaire">Mes Hobbies</span>
+        </button>
+      </div>
+        </section>
+      </div>
 
     </div>
 </section>
 
-<script>
-// JavaScript pour la section Projets par UE
-document.addEventListener('DOMContentLoaded', function() {
-    // Gestion des onglets UE
-    const tabs = document.querySelectorAll('.ue-tab');
-    const contents = document.querySelectorAll('.ue-content');
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', function() {
-            const targetUE = this.getAttribute('data-ue');
-            
-            // Retirer la classe active de tous les onglets et contenus
-            tabs.forEach(t => t.classList.remove('active'));
-            contents.forEach(c => c.classList.remove('active'));
-            
-            // Ajouter la classe active à l'onglet cliqué et son contenu
-            this.classList.add('active');
-            document.querySelector(`.ue-content[data-ue="${targetUE}"]`).classList.add('active');
-        });
-    });
-
-    // Animation des polaroids au survol
-    const polaroids = document.querySelectorAll('.polaroid');
-    polaroids.forEach(polaroid => {
-        polaroid.addEventListener('mouseenter', function() {
-            this.style.zIndex = '10';
-        });
-        
-        polaroid.addEventListener('mouseleave', function() {
-            this.style.zIndex = '1';
-        });
-    });
-});
-</script>
-
 <section class="cv-section">
   <div class="cv-container">
-    <h2>Mon CV</h2>
-    <p>Découvrez mon parcours et mes expériences !</p>
-    <button class="cv-button" data-bs-toggle="modal" data-bs-target="#cvModal" style="border: none; cursor: pointer;">Voir mon CV</button>
+    <h2 data-i18n="cv.title">Mon CV</h2>
+    <p data-i18n="cv.text">Découvrez mon parcours et mes expériences !</p>
+    <button class="cv-button" data-bs-toggle="modal" data-bs-target="#cvModal" style="border: none; cursor: pointer;" data-i18n="cv.button">Voir mon CV</button>
   </div>
 </section>
  
 <!-- Modale CV -->
-<div class="modal fade" id="cvModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="cvModal" tabindex="-1" aria-hidden="true" aria-labelledby="cv-modal-title">
   <div class="modal-dialog modal-xl modal-dialog-centered">
-    <div class="modal-content" style="background: #fff9f0; border: 8px solid #f4a261 !important; border-radius: 0 !important;">
-      <div class="modal-header" style="border-bottom: 2px dashed #f4a261;">
-        <h5 class="modal-title" style="font-family: 'Barriecito', cursive; color: #FF8D00; font-size: 30px;">Mon CV</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+    <div class="modal-content cv-modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title cv-modal-title" id="cv-modal-title" data-i18n="cv.title">Mon CV</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-aria-label="modal.close" aria-label="Fermer"></button>
       </div>
       <div class="modal-body" style="padding: 10px;">
         <iframe 
-          src="https://drive.google.com/file/d/12no7pHfXdpuicDyTtn-fQMva9P8M31bH/preview" 
+          src="https://drive.google.com/file/d/1jDKoNIhtC937zroCPXEbp-UM_ckPElDD/preview" 
           width="100%" 
           height="780px" 
           style="border: none; display: block;"
           allow="autoplay">
         </iframe>
       </div>
-      <div class="modal-footer" style="border-top: 2px dashed #f4a261;">
-        <a href="https://drive.google.com/file/d/12no7pHfXdpuicDyTtn-fQMva9P8M31bH/view?usp=sharing" target="_blank" class="cv-button" style="color: white !important;">Télécharger</a>
+      <div class="modal-footer">
+        <a href="https://drive.google.com/file/d/1jDKoNIhtC937zroCPXEbp-UM_ckPElDD/view?usp=sharing" target="_blank" class="cv-button" data-i18n="cv.download">Télécharger</a>
       </div>
     </div>
   </div>
@@ -1100,11 +681,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <section id="contact">
           
          <div class="container mt-5">
-          <h2 class="text-center">Me Contacter</h2>
+          <h2 class="text-center" data-i18n="contact.title">Me Contacter</h2>
         
 	       <form action="https://formspree.io/f/mldglqpy" method="POST" id="contactForm">
               <div class="mb-3">
-                 <label for="name" class="form-label">Nom</label>
+                 <label for="name" class="form-label" data-i18n="contact.name">Nom</label>
                  <input type="text" class="form-control" id="name" name="name" required>
 				  <div class="invalid-feedback">
                         Veuillez indiquer votre nom.
@@ -1112,7 +693,7 @@ document.addEventListener('DOMContentLoaded', function() {
               </div>
 			
                   <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
+                    <label for="email" class="form-label" data-i18n="contact.email">Email</label>
                     <input type="email" class="form-control" id="email" name="email" required>
 					  <div class="invalid-feedback">
                         Veuillez fournir une adresse e-mail valide.
@@ -1120,7 +701,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   </div>
 			
                     <div class="mb-3">
-                     <label for="message" class="form-label">Message</label>
+                     <label for="message" class="form-label" data-i18n="contact.message">Message</label>
                      <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
 						<div class="invalid-feedback">
                         Veuillez écrire votre message.
@@ -1130,18 +711,18 @@ document.addEventListener('DOMContentLoaded', function() {
 			          <!--Bouton d'envoie-->
                        <div class="d-grid gap-2">
                          <button type="submit" class="btn btn-primary" id="submitButton">
-                          Envoyer le message
+                          <span data-i18n="contact.send">Envoyer le message</span>
                          </button>
                        </div>
         </form>
 	             <!--Alerte-->
 	         <div class="alert alert-success alert-dismissible fade mt-3" role="alert" id="successAlert">
-                   Merci ! Votre message a été envoyé avec succès.
+                   <span data-i18n="contact.success">Merci ! Votre message a été envoyé avec succès.</span>
                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
                    </div>
 
                    <div class="alert alert-danger alert-dismissible fade mt-3" role="alert" id="errorAlert">
-                    Désolé ! Un problème est survenu lors de l'envoi de votre message. Veuillez réessayer.
+                    <span data-i18n="contact.error">Désolé ! Un problème est survenu lors de l'envoi de votre message. Veuillez réessayer.</span>
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
               </div>
             </div>
@@ -1195,22 +776,41 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.addEventListener('DOMContentLoaded', function() {
     const projectModal = document.getElementById('projectModal');
-    
+
     projectModal.addEventListener('show.bs.modal', function (event) {
         // Le bouton (polaroid) qui a déclenché la modale
         const button = event.relatedTarget;
-        
-        // Extraction des infos des attributs data-*
-        const title = button.getAttribute('data-title');
-        const desc = button.getAttribute('data-desc');
+        // Langue active (mise à jour par js/portfolio.js)
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+
+        const title = button.getAttribute('data-title-' + lang) || button.getAttribute('data-title-fr');
+        const desc = button.getAttribute('data-desc-' + lang) || button.getAttribute('data-desc-fr');
+        const alt = button.getAttribute('data-alt-' + lang) || (button.querySelector('img') ? button.querySelector('img').alt : '');
         const img = button.getAttribute('data-img');
         const link = button.getAttribute('data-link');
 
-        // Mise à jour du contenu de la modale
         projectModal.querySelector('#m-title').textContent = title;
-        projectModal.querySelector('#m-img').src = img;
+        const mImg = projectModal.querySelector('#m-img');
+        mImg.src = img;
+        mImg.alt = alt || title;
         projectModal.querySelector('#m-desc').textContent = desc;
-        projectModal.querySelector('#m-link').href = link;
+
+        // Lien « Découvrir » : masqué si aucun lien disponible
+        const mLink = projectModal.querySelector('#m-link');
+        if (link) {
+            mLink.href = link;
+            mLink.style.display = '';
+            // Liens externes : nouvel onglet + sécurité
+            if (/^https?:/i.test(link)) {
+                mLink.target = '_blank';
+                mLink.rel = 'noopener noreferrer';
+            } else {
+                mLink.removeAttribute('target');
+                mLink.removeAttribute('rel');
+            }
+        } else {
+            mLink.style.display = 'none';
+        }
     });
 });
     </script>
@@ -1221,12 +821,12 @@ document.addEventListener('DOMContentLoaded', function() {
     </main>
 
 <!-- Modal bouton pour les projets -->
-    <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true" aria-labelledby="m-title" aria-describedby="m-desc">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="m-title" style="color: #2B5E99; font-size: 35px;">Titre du Projet</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-aria-label="modal.close" aria-label="Fermer"></button>
       </div>
       <div class="modal-body">
         <div class="row align-items-center">
@@ -1239,7 +839,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
       <div class="modal-footer">
-        <a href="#" id="m-link" class="btn btn-primary">Découvrir le projet</a>
+        <a href="#" id="m-link" class="btn btn-primary" data-i18n="projects.discover">Découvrir le projet</a>
       </div>
     </div>
   </div>
@@ -1288,12 +888,13 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
         <div class="col-md-6 py-2 text-center">
             <br>
-             <p class="m-0"> Naelly CREANTOR © 2025 - Tout droits réservés</p>
-             <a href="mentions-legales.html" class="m-legal">Mentions légales</a>
+             <p class="m-0"><span data-i18n="footer.rights">Naelly CREANTOR © 2025 - Tous droits réservés</span></p>
+             <a href="mentions-legales.html" class="m-legal" data-i18n="footer.legal">Mentions légales</a>
+             <span class="m-legal-sep" aria-hidden="true"> · </span>
+             <a href="cgu.html" class="m-legal" data-i18n="footer.cgu">CGU</a>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
-	<script src="js/script.js"></script>
+    <script src="js/portfolio.js"></script>
 </body>
 </html>

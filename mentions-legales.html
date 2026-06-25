@@ -198,26 +198,31 @@
             .nav-links { display: none; }
         }
     </style>
+    <!-- Thème appliqué avant le rendu -->
+    <script>
+      (function(){try{var t=localStorage.getItem("portfolio-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("portfolio-lang");if(l){document.documentElement.setAttribute("lang",l);}}catch(e){}})();
+    </script>
+    <link rel="stylesheet" href="css/detail.css">
 </head>
-<body>
+<body data-page="legal-mentions">
 
     <!-- Navigation -->
     <nav>
         <a href="index.html" class="nav-brand">Naelly Creantor</a>
         <ul class="nav-links">
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="index.html#mesprojets">Projets</a></li>
-            <li><a href="index.html#apropos">À propos</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+            <li><a href="index.html#mesprojets" data-i18n="nav.projects">Projets</a></li>
+            <li><a href="index.html#apropos" data-i18n="nav.about">À propos</a></li>
+            <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
     </nav>
 
     <!-- Bouton retour -->
-    <a href="index.html" class="btn-retour">← Retour au portfolio</a>
+    <a href="index.html" class="btn-retour" data-i18n="back.portfolio">← Retour au portfolio</a>
 
     <!-- Hero -->
     <div class="hero">
-        <h1>Mentions légales</h1>
+        <h1 data-i18n="ml.h1">Mentions légales</h1>
         <p class="hero-sub">Informations légales du site</p>
     </div>
 
@@ -285,9 +290,10 @@
 
     <!-- Footer -->
     <footer>
-        <p>Naelly CREANTOR © 2025 — Tout droits réservés</p>
+        <p data-i18n="footer.rights">Naelly CREANTOR © 2025 — Tout droits réservés</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/detail.js"></script>
 </body>
 </html>

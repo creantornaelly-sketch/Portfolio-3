@@ -87,16 +87,15 @@
 		  
 	  }
      #textapropos {
-        color: #2B5E99;
+        color: var(--pf-card-text);
         text-align: left;
-        padding: 10px 0px;
+        padding: 24px;
         flex-direction: column;
      }
 
      #about {
-    background-image: url("rose.png");
-    background-size: 1500px 1520px; /* largeur hauteur */
-	
+    background-image: none;
+    background-color: var(--pf-page);
 }
 
 /*Mes projets*/
@@ -125,7 +124,7 @@
 }
 
 #contact {
-    background-color: #5093E1;
+    background-color: var(--pf-section);
     padding: 50px 20px;
     display: flex;
 }

@@ -985,3 +985,551 @@ font-family: "Amiko", sans-serif;
     color: #2f6fb5;  
     text-decoration: underline; /* optionnel */
 }
+
+/* =========================================================================
+   REFONTE 2026 — Variables de thème, accessibilité, onglets, mode sombre
+   ========================================================================= */
+
+:root {
+  --pf-text: #2a2f3a;
+  --pf-heading-blue: #2B5E99;
+  --pf-accent: #FF8D00;
+  --pf-page: #f7f5f0;        /* fond de page chaud et propre */
+  --pf-section: #fbfaf6;     /* sections claires */
+  --pf-card-bg: #ffffff;
+  --pf-card-text: #2a2f3a;
+  --pf-tab-bg: #ffffff;
+  --pf-tab-text: #2B5E99;
+  --pf-surface: #ffffff;
+  --pf-muted: #6a7585;
+  --pf-border: rgba(0, 0, 0, 0.12);
+  --pf-track: rgba(0, 0, 0, 0.08);
+  --pf-focus: #2B5E99;
+  --pf-shadow: rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="dark"] {
+  --pf-text: #f2f2f2;
+  --pf-heading-blue: #ffffff;  /* mode sombre noir & blanc */
+  --pf-accent: #ffffff;
+  --pf-page: #0a0a0a;
+  --pf-section: #101010;
+  --pf-card-bg: #161616;
+  --pf-card-text: #f2f2f2;
+  --pf-tab-bg: #1c1c1c;
+  --pf-tab-text: #f2f2f2;
+  --pf-surface: #121212;
+  --pf-muted: #b3b3b3;
+  --pf-border: rgba(255, 255, 255, 0.22);
+  --pf-track: rgba(255, 255, 255, 0.20);
+  --pf-focus: #ffffff;
+  --pf-shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Changement de thème instantané (évite le flash gris) ---- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- Lien d'évitement (accessibilité clavier) ---- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: #2B5E99;
+  color: #fff !important;
+  padding: 12px 18px;
+  border-radius: 0 0 8px 0;
+  font-family: "Amiko", sans-serif;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #FF8D00;
+}
+
+/* ---- Focus visible global et homogène ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.polaroid:focus-visible,
+.ue-tab:focus-visible {
+  outline: 3px solid var(--pf-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- Boutons d'en-tête : thème + langue ---- */
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
+}
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2B5E99;
+  border: 2px solid #2B5E99;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: "Amiko", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.ctrl-btn:hover { transform: translateY(-2px); background: #fff; }
+.ctrl-btn .ctrl-icon { font-size: 16px; }
+[data-theme="dark"] .ctrl-btn {
+  background: #232733;
+  color: #e8ecf3;
+  border-color: #ffb254;
+}
+
+/* =========================================================================
+   ONGLETS PRINCIPAUX : Universitaire / Professionnel / Personnel
+   ========================================================================= */
+.main-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px auto 45px;
+  max-width: 900px;
+}
+.main-tab {
+  font-family: "Barriecito", system-ui;
+  font-size: 22px;
+  padding: 12px 28px;
+  border: 3px solid #2B5E99;
+  border-radius: 14px;
+  background: var(--pf-tab-bg);
+  color: var(--pf-tab-text);
+  cursor: pointer;
+  transform: rotate(-1.5deg);
+  box-shadow: 3px 3px 0 var(--pf-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.main-tab:nth-child(2) { transform: rotate(1deg); }
+.main-tab:nth-child(3) { transform: rotate(-0.5deg); }
+.main-tab:hover { transform: rotate(0deg) scale(1.04); }
+.main-tab[aria-selected="true"],
+.main-tab.active {
+  background: #FF8D00;
+  color: #fff;
+  border-color: #FF8D00;
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 4px 4px 0 var(--pf-shadow);
+}
+[data-theme="dark"] .main-tab { border-color: #ffb254; }
+[data-theme="dark"] .main-tab[aria-selected="true"],
+[data-theme="dark"] .main-tab.active {
+  background: #ffb254;
+  color: #1b1f29;
+  border-color: #ffb254;
+}
+
+/* =========================================================================
+   SOUS-FILTRES UE (Tous / Comprendre / ... ) dans Universitaire
+   ========================================================================= */
+.ue-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 40px;
+  max-width: 820px;
+}
+.ue-subtab {
+  font-family: "Amiko", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px dashed var(--pf-heading-blue);
+  background: var(--pf-tab-bg);
+  color: var(--pf-tab-text);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.ue-subtab:hover { transform: translateY(-2px); }
+.ue-subtab[aria-pressed="true"],
+.ue-subtab.active {
+  background: #2B5E99;
+  color: #fff;
+  border-style: solid;
+}
+[data-theme="dark"] .ue-subtab[aria-pressed="true"],
+[data-theme="dark"] .ue-subtab.active {
+  background: #8ec5ff;
+  color: #1b1f29;
+  border-color: #8ec5ff;
+}
+
+/* ---- Groupes d'UE ---- */
+.ue-group { margin-bottom: 70px; }
+.ue-group[hidden],
+.ue-content[hidden] { display: none !important; }
+
+.ue-desc {
+  text-align: center;
+  max-width: 700px;
+  margin: -25px auto 30px;
+  color: var(--pf-muted);
+  font-family: "Amiko", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.ue-empty {
+  text-align: center;
+  color: var(--pf-muted);
+  font-family: "Amiko", sans-serif;
+  font-style: italic;
+  padding: 20px;
+}
+
+/* ---- Les polaroïds sont maintenant des vrais boutons ---- */
+button.polaroid {
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  color: var(--pf-card-text);
+  background: var(--pf-card-bg);
+  width: 100%;
+  cursor: pointer;
+}
+.polaroid .commentaire { display: block; }
+
+/* =========================================================================
+   MODE SOMBRE — adaptation des fonds et des textes existants
+   ========================================================================= */
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-color: #14161c;
+  color: var(--pf-text);
+}
+
+/* Barre de navigation */
+[data-theme="dark"] nav {
+  background-image:
+    linear-gradient(rgba(20, 22, 28, 0.82), rgba(20, 22, 28, 0.82)),
+    url("papier.jpg");
+}
+
+/* Sections à fond clair */
+[data-theme="dark"] #about {
+  background-image: linear-gradient(rgba(20, 22, 28, 0.93), rgba(20, 22, 28, 0.93)), url("rose.png");
+}
+[data-theme="dark"] #competences {
+  background-image: linear-gradient(rgba(20, 22, 28, 0.93), rgba(20, 22, 28, 0.93)), url("rose.png");
+  background-color: #14161c;
+}
+[data-theme="dark"] #contact {
+  background-image: linear-gradient(rgba(20, 22, 28, 0.92), rgba(20, 22, 28, 0.92)), url("papier.jpg");
+}
+
+/* Titres et textes en bleu foncé -> bleu clair lisible */
+[data-theme="dark"] .apropos,
+[data-theme="dark"] .competences-title,
+[data-theme="dark"] #text-mesprojets,
+[data-theme="dark"] .ue-category-title,
+[data-theme="dark"] .form-label,
+[data-theme="dark"] #contact .text-center,
+[data-theme="dark"] .category-title {
+  color: var(--pf-heading-blue) !important;
+}
+[data-theme="dark"] .competences-title { text-shadow: none; }
+[data-theme="dark"] .titre { color: var(--pf-accent) !important; }
+
+/* Carte CV en noir & blanc */
+[data-theme="dark"] .cv-section {
+  background: #161616;
+  border-color: #ffffff;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.6);
+}
+[data-theme="dark"] .cv-section h2,
+[data-theme="dark"] .cv-section p { color: #ffffff; }
+
+/* Champs de formulaire en sombre */
+[data-theme="dark"] .form-control {
+  background-color: #232733;
+  border-color: var(--pf-border);
+  color: #e8ecf3;
+}
+[data-theme="dark"] .form-control::placeholder { color: #8d97a8; }
+
+/* Bouton « retour en haut » */
+[data-theme="dark"] #btn-top { background-color: #ffb254; color: #1b1f29; }
+
+/* Modale projet en sombre (garde l'esprit papier découpé) */
+[data-theme="dark"] .modal-content {
+  background-color: #20232c;
+  background-image: none;
+}
+[data-theme="dark"] #m-desc {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8ecf3;
+}
+[data-theme="dark"] #m-title { color: var(--pf-heading-blue) !important; }
+
+/* Texte « à propos » : panneau lisible en sombre (le post-it clair laisse
+   déborder le texte sur le fond sombre, contraste insuffisant) */
+[data-theme="dark"] #textapropos {
+  background-image: none;
+  background-color: #20232c;
+  color: #e8ecf3;
+  border: 1px solid var(--pf-border);
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================================
+   RESPONSIVE — en-tête et onglets sur petits écrans
+   ========================================================================= */
+@media (max-width: 991px) {
+  .nav-controls { margin-left: auto; margin-right: 10px; }
+  .main-tab { font-size: 18px; padding: 10px 18px; }
+  .main-tabs { gap: 10px; }
+}
+@media (max-width: 480px) {
+  .main-tab { font-size: 16px; padding: 9px 14px; }
+  .ue-subtab { font-size: 13px; padding: 7px 12px; }
+}
+
+
+/* =========================================================================
+   ALLÈGEMENT 2026 — style « scrapbook léger » : fonds propres, moins de
+   décorations, cartes nettes (clair + sombre). Bloc chargé en dernier.
+   ========================================================================= */
+
+/* ---- Fond quadrillé type papier millimétré (pur CSS) ---- */
+html body {
+  color: var(--pf-text);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(43, 94, 153, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 94, 153, 0.10) 1px, transparent 1px);
+  background-size: 27px 27px, 27px 27px;
+}
+[data-theme="dark"] body {
+  background-color: #0a0a0a;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 27px 27px, 27px 27px;
+}
+
+/* Sections transparentes pour laisser voir le fond collage */
+#competences, #projects, #about, #contact { background-color: transparent; }
+
+nav {
+  background-image: none;
+  background: linear-gradient(135deg, #5fa8f3, #2f6fb5);
+}
+[data-theme="dark"] nav {
+  background-image: none;
+  background: linear-gradient(135deg, #222633, #2b3142);
+}
+
+#about {
+  background-image: none;
+  background-color: transparent;
+  background-size: auto;
+}
+[data-theme="dark"] #about { background-image: none; background-color: transparent; }
+
+#contact {
+  background-image: none;
+  background-color: transparent;
+}
+[data-theme="dark"] #contact { background-image: none; background-color: transparent; }
+
+/* ---- Bloc « À propos » : carte nette dans les deux thèmes ---- */
+#textapropos {
+  background-image: none;
+  background-color: var(--pf-card-bg);
+  color: var(--pf-card-text);
+  border: 1px solid var(--pf-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px var(--pf-shadow);
+  padding: 34px 40px;
+  max-width: 620px;
+  text-align: left;
+}
+
+/* ---- Suppression des décorations scrapbook ---- */
+.polaroid::before,
+.polaroid::after { content: none !important; display: none !important; }
+.decoration-elements,
+.deco-element,
+.scrap-star,
+.scrap-heart,
+.scrap-dot { display: none !important; }
+.competences-title { text-shadow: none; }
+
+/* ---- Grille des projets : cartes de taille fixe, centrées ---- */
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px;
+  padding: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.projects-grid .polaroid {
+  flex: 0 0 260px;
+  width: 260px;
+  margin: 0;
+}
+
+/* ---- Polaroïds : nets, légère rotation, sans bord noir ---- */
+button.polaroid,
+.polaroid {
+  background: var(--pf-card-bg);
+  color: var(--pf-card-text);
+  border: 1px solid var(--pf-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px var(--pf-shadow);
+  padding: 14px 14px 22px;
+  transform: rotate(-1deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.polaroid:nth-child(even) { transform: rotate(1deg); }
+.polaroid:nth-child(3n) { transform: rotate(-0.5deg); }
+.projects-grid .polaroid:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 14px 26px var(--pf-shadow);
+  border: 1px solid var(--pf-accent);
+}
+.polaroid img {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+/* Fond blanc sous les logos transparents en mode sombre */
+[data-theme="dark"] .polaroid img { background: #ffffff; }
+.commentaire { color: var(--pf-card-text); }
+
+/* ---- Onglets : plus sobres (sans rotation) ---- */
+.main-tab,
+.main-tab:nth-child(2),
+.main-tab:nth-child(3) { transform: none; box-shadow: 0 4px 12px var(--pf-shadow); }
+.main-tab:hover { transform: translateY(-3px) scale(1.03); }
+.main-tab[aria-selected="true"],
+.main-tab.active { transform: translateY(-2px) scale(1.04); }
+
+/* ---- Carte CV : propre dans les deux thèmes ---- */
+.cv-section {
+  background: var(--pf-card-bg);
+  border: 2px dashed var(--pf-accent);
+  box-shadow: 0 6px 18px var(--pf-shadow);
+}
+.cv-section h2, .cv-section p { color: var(--pf-accent); }
+[data-theme="dark"] .cv-section { background: var(--pf-card-bg); border-color: var(--pf-accent); }
+
+
+/* =========================================================================
+   MODE SOMBRE NOIR & BLANC — neutralise les couleurs résiduelles
+   ========================================================================= */
+[data-theme="dark"] nav { background: linear-gradient(135deg, #1a1a1a, #000000); }
+
+/* Onglets actifs en monochrome */
+[data-theme="dark"] .main-tab { border-color: #ffffff; }
+[data-theme="dark"] .main-tab[aria-selected="true"],
+[data-theme="dark"] .main-tab.active {
+  background: #ffffff; color: #0a0a0a; border-color: #ffffff;
+}
+[data-theme="dark"] .ue-subtab { border-color: rgba(255, 255, 255, 0.5); }
+[data-theme="dark"] .ue-subtab[aria-pressed="true"],
+[data-theme="dark"] .ue-subtab.active {
+  background: #ffffff; color: #0a0a0a; border-color: #ffffff;
+}
+
+/* Barres de compétences en nuances de gris */
+[data-theme="dark"] .design .competence-progress { background: #f0f0f0; }
+[data-theme="dark"] .communication .competence-progress { background: #bdbdbd; }
+[data-theme="dark"] .technique .competence-progress { background: #8f8f8f; }
+[data-theme="dark"] .competence-percentage { background: rgba(255, 255, 255, 0.14); }
+
+/* Titre hero « Welcome » en noir & blanc */
+[data-theme="dark"] .textprairie span { filter: grayscale(1) brightness(1.1); }
+
+/* Boutons monochromes */
+[data-theme="dark"] #submitButton,
+[data-theme="dark"] .modal-footer .btn-primary,
+[data-theme="dark"] .cv-button {
+  background-color: #e8e8e8 !important;
+  color: #0a0a0a !important;
+  border-color: #e8e8e8;
+}
+[data-theme="dark"] #btn-top { background-color: #ffffff; color: #0a0a0a; }
+[data-theme="dark"] .ctrl-btn { background: #161616; color: #f2f2f2; border-color: #ffffff; }
+
+/* Pied de page noir & texte clair */
+[data-theme="dark"] .footer { background-color: #0d0d0d; border-top-color: rgba(255, 255, 255, 0.2); }
+[data-theme="dark"] .footer .nav a,
+[data-theme="dark"] .footer .m-0,
+[data-theme="dark"] .m-legal { color: #d6d6d6 !important; }
+[data-theme="dark"] .footer .nav a:hover,
+[data-theme="dark"] .m-legal:hover { color: #ffffff !important; }
+
+
+/* =========================================================================
+   MODE SOMBRE — photos en gris (couleur au survol), emojis & modales N&B
+   ========================================================================= */
+/* Photos des projets : gris par défaut, couleur au survol */
+[data-theme="dark"] .polaroid img {
+  filter: grayscale(1) brightness(0.85);
+  transition: filter 0.35s ease;
+}
+[data-theme="dark"] .polaroid:hover img,
+[data-theme="dark"] .polaroid:focus-within img {
+  filter: grayscale(0) brightness(1);
+}
+
+/* Emojis colorés -> niveaux de gris */
+[data-theme="dark"] .category-title,
+[data-theme="dark"] .ctrl-icon { filter: grayscale(1); }
+
+/* Modales (CV + projet) entièrement noir & blanc */
+[data-theme="dark"] .modal-content {
+  border-color: #ffffff !important;
+  box-shadow: 10px 10px 0 rgba(255, 255, 255, 0.08) !important;
+}
+[data-theme="dark"] .modal-header { border-bottom-color: rgba(255, 255, 255, 0.35) !important; }
+[data-theme="dark"] .modal-footer { border-top-color: rgba(255, 255, 255, 0.3) !important; }
+[data-theme="dark"] #cvModal .modal-content { background: #161616 !important; }
+[data-theme="dark"] #cvModal .modal-body { background: #161616; }
+[data-theme="dark"] .modal-title,
+[data-theme="dark"] #m-title { color: #ffffff !important; }
+
+/* Titre de la modale CV (orange en clair, blanc en sombre) */
+.cv-modal-title { font-family: 'Barriecito', cursive; color: var(--pf-accent); font-size: 30px; }
+
+/* Icônes réseaux sociaux du footer en blanc (mode sombre) */
+[data-theme="dark"] .footer img { filter: brightness(0) invert(1); }
+
+/* Croix de fermeture des modales en blanc (mode sombre) */
+[data-theme="dark"] .modal .btn-close { filter: brightness(0) invert(1); opacity: 0.9; }
+
+/* Lisibilité du pied de page (texte clair sur fond bleu foncé) */
+.footer .m-0 { color: #dce7f5; }
+.m-legal { color: #cdd9e8 !important; }
+.m-legal:hover { color: #ffffff !important; }
+.m-legal-sep { color: #cdd9e8; }
+
+/* Photo « À propos » : version couleur en clair, version N&B en sombre */
+.portrait-dark { display: none; width: 300px; height: auto; }
+[data-theme="dark"] .portrait-light { display: none; }
+[data-theme="dark"] .portrait-dark { display: block; }
+@media (max-width: 991px) { .portrait-dark { width: 200px; } }

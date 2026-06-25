@@ -1,0 +1,181 @@
+/* =========================================================================
+   Feuille partagée des pages détail / légales
+   Fond collage scrapbooking (pur CSS), thème clair/sombre, style allégé.
+   Chargée APRÈS le <style> interne de chaque page pour le surcharger.
+   ========================================================================= */
+
+:root {
+  --pf-text: #2a2f3a;
+  --pf-heading-blue: #2B5E99;
+  --pf-accent: #FF8D00;
+  --pf-card-bg: #ffffff;
+  --pf-card-text: #2a2f3a;
+  --pf-surface: #ffffff;
+  --pf-muted: #6a7585;
+  --pf-border: rgba(0, 0, 0, 0.12);
+  --pf-focus: #2B5E99;
+  --pf-shadow: rgba(0, 0, 0, 0.14);
+}
+[data-theme="dark"] {
+  --pf-text: #f2f2f2;
+  --pf-heading-blue: #ffffff;  /* mode sombre noir & blanc */
+  --pf-accent: #ffffff;
+  --pf-card-bg: #161616;
+  --pf-card-text: #f2f2f2;
+  --pf-surface: #121212;
+  --pf-muted: #b3b3b3;
+  --pf-border: rgba(255, 255, 255, 0.22);
+  --pf-focus: #ffffff;
+  --pf-shadow: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---- Fond quadrillé type papier millimétré (pur CSS) ---- */
+html body {
+  color: var(--pf-text);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(43, 94, 153, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 94, 153, 0.10) 1px, transparent 1px);
+  background-size: 27px 27px, 27px 27px;
+}
+[data-theme="dark"] html body,
+html[data-theme="dark"] body {
+  background-color: #0a0a0a;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 27px 27px, 27px 27px;
+}
+
+/* ---- Navbar (même dégradé que la page d'accueil) ---- */
+nav {
+  background: linear-gradient(135deg, #5fa8f3, #2f6fb5) !important;
+}
+[data-theme="dark"] nav { background: linear-gradient(135deg, #1a1a1a, #000000) !important; }
+
+/* ---- Hero ---- */
+.hero h1 { color: var(--pf-heading-blue); }
+.hero-sub { color: var(--pf-muted); opacity: 1; }
+
+/* ---- Cartes : nettes, sans punaise ni bord crème pointillé ---- */
+.carte, .pdf-section {
+  background-color: var(--pf-card-bg) !important;
+  color: var(--pf-card-text);
+  border: 1px solid var(--pf-border) !important;
+  border-left: 6px solid var(--pf-accent) !important;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px var(--pf-shadow);
+}
+.carte::before, .pdf-section::before, .polaroid-wrapper::before { content: none !important; display: none !important; }
+.carte-title { color: var(--pf-accent); }
+.carte p, .carte li { color: var(--pf-card-text); }
+.pdf-title { color: var(--pf-heading-blue); }
+
+/* ---- Badges d'info ---- */
+.info-badge {
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  color: var(--pf-heading-blue);
+}
+.info-badge span.dot { background-color: var(--pf-accent); }
+
+/* ---- Polaroïd de l'image ---- */
+.polaroid-wrapper {
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px var(--pf-shadow);
+  transform: rotate(-1deg);
+}
+.polaroid-caption { color: var(--pf-heading-blue); }
+[data-theme="dark"] .polaroid-wrapper img { background: #ffffff; }
+
+/* ---- Boutons ---- */
+.btn-telecharger { background-color: var(--pf-heading-blue); }
+[data-theme="dark"] .btn-telecharger { color: #14161c !important; }
+
+/* ---- Footer ---- */
+footer { background-color: #1B406A; color: #ffffff !important; }
+
+/* ---- Contrôles flottants thème + langue ---- */
+.page-controls {
+  position: fixed;
+  top: 70px;
+  right: 18px;
+  z-index: 200;
+  display: flex;
+  gap: 8px;
+}
+.pg-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pf-card-bg);
+  color: var(--pf-heading-blue);
+  border: 2px solid var(--pf-heading-blue);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-family: "Amiko", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+  box-shadow: 0 3px 8px var(--pf-shadow);
+  transition: transform 0.2s ease;
+}
+.pg-ctrl-btn:hover { transform: translateY(-2px); }
+[data-theme="dark"] .pg-ctrl-btn { border-color: var(--pf-accent); color: var(--pf-card-text); }
+
+/* ---- Focus visible ---- */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--pf-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .page-controls { top: auto; bottom: 18px; left: 18px; right: auto; }
+}
+
+
+/* =========================================================================
+   MODE SOMBRE NOIR & BLANC — pages détail / légales
+   ========================================================================= */
+[data-theme="dark"] nav { background: linear-gradient(135deg, #1a1a1a, #000000); }
+
+[data-theme="dark"] .hero-tag { background-color: #e8e8e8; color: #0a0a0a; }
+
+[data-theme="dark"] .btn-retour { background-color: #e8e8e8; color: #0a0a0a !important; }
+[data-theme="dark"] .btn-retour:hover { background-color: #ffffff; }
+
+[data-theme="dark"] .btn-telecharger { background-color: #e8e8e8 !important; color: #0a0a0a !important; }
+[data-theme="dark"] .btn-telecharger:hover { background-color: #ffffff !important; }
+
+[data-theme="dark"] footer {
+  background-color: #0d0d0d;
+  color: #d6d6d6 !important;
+}
+
+
+/* =========================================================================
+   MODE SOMBRE — photos en gris (couleur au survol) + emojis en gris
+   ========================================================================= */
+[data-theme="dark"] .polaroid-wrapper img {
+  filter: grayscale(1) brightness(0.85);
+  transition: filter 0.35s ease;
+}
+[data-theme="dark"] .polaroid-wrapper:hover img {
+  filter: grayscale(0) brightness(1);
+}
+/* Emojis (✨ des légendes, 🌐/🌙 des boutons) en niveaux de gris */
+[data-theme="dark"] .polaroid-caption,
+[data-theme="dark"] .pg-ctrl-btn span { filter: grayscale(1); }
+
+/* Liens du contenu en blanc (mode sombre) */
+[data-theme="dark"] .carte a { color: #ffffff; }
+/* Libellés des mentions légales en blanc (mode sombre) */
+[data-theme="dark"] .label { color: #ffffff; }
